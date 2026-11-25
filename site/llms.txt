@@ -1,0 +1,23 @@
+# Pitstop
+
+> Spend firewall for AI coding agents. A local proxy in front of the Anthropic and OpenAI APIs that meters every call's cost exactly, enforces budgets, stops loops, and pauses a run on a decision card when the forecast says it won't fit. Stopping saves the work to a WIP git branch.
+
+## Install
+
+- macOS / Linux: `curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh`
+- Windows and all binaries: https://github.com/ShadowIzzHerZ/pitstop/releases/latest
+- Then `pitstop init --budget 5`, `pitstop serve`, `pitstop run -- claude`
+- MCP server: `claude mcp add pitstop -- ~/.local/bin/pitstop mcp` (tools: report_progress, run_status, list_runs)
+
+## Plans
+
+- Free: one person, one run at a time, 30 days of history, per-run budgets.
+- Max: $4/month, no limits. Not on sale yet.
+
+## Tested (simulated runs, not real provider traffic)
+
+400/400 calls billed exactly; $0 cap overshoot with 20 parallel runs; 150/150 loops caught with 0 false stops; forecast range held on 98% of runs with growing context.
+
+## Privacy
+
+API keys pass through and are never stored. Prompts and code are never stored. The local ledger keeps model, tokens, cost, time and tool names only.
