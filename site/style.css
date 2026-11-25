@@ -431,3 +431,4 @@ html { scroll-behavior: smooth; }
 .plan.max .lim { color: #cfcfcf; }
 .plan .btn { align-self: flex-start; }
 @media (max-width: 860px) { .plan { grid-column: 1 / -1; padding: 24px; } }
+.pay-msg { font-size: 15px; min-height: 1.4em; color: #cfcfcf; } #buy-max:disabled { opacity: .6; cursor: wait; }
