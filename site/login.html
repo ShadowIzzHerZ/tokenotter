@@ -87,7 +87,7 @@
     </div>
   </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
 <script src="config.js"></script>
 <script>
 (() => {
@@ -97,11 +97,13 @@
   const msg = $('msg');
   const say = (t) => { msg.textContent = t; msg.classList.add('show'); };
   let up = false;
+  const plan = new URLSearchParams(location.search).get('plan') === 'max' ? 'max' : 'free';
+  const next = 'download.html' + (plan === 'max' ? '?plan=max' : '');
   function mode(u) {
     up = u;
     $('t-in').setAttribute('aria-selected', !u); $('t-up').setAttribute('aria-selected', u);
     $('f-h').textContent = u ? 'Create your account' : 'Sign in';
-    $('f-sub').textContent = u ? 'Free. Then Max when you want it.' : 'Open your dashboard.';
+    $('f-sub').textContent = u ? (plan === 'max' ? 'Create your account, then pay for Max.' : 'Free plan. Upgrade to Max any time.') : 'Open your dashboard.';
     $('pw2-wrap').hidden = !u; $('pw2').required = u;
     $('pw').autocomplete = u ? 'new-password' : 'current-password';
     $('go').textContent = u ? 'Create account' : 'Sign in';
@@ -120,18 +122,18 @@
     try {
       if (up) {
         if (pw !== $('pw2').value) return say('Passwords do not match.');
-        const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + '/dashboard.html' } });
+        const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + '/' + next, data: { plan: 'free' } } });
         if (error) return say('Could not create the account: ' + error.message);
-        if (data.session) location.href = 'dashboard.html';
+        if (data.session) location.href = next;
         else if (data.user && data.user.identities && !data.user.identities.length) say('That email already has an account. Sign in instead.');
         else say('Check your email to confirm the account, then sign in.');
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: pw });
-        if (error) say('Could not sign in: ' + error.message); else location.href = 'dashboard.html';
+        if (error) say('Could not sign in: ' + error.message); else location.href = next;
       }
     } finally { $('go').disabled = false; }
   });
-  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) location.href = 'dashboard.html'; });
+  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) location.href = next; });
 })();
 </script>
 </body>

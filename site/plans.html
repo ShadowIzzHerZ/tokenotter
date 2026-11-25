@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Choose a plan — TokenOtter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=17">
+<style>main.pg { padding: 120px 0 80px; } .pg h1 { font-size: var(--step-head); padding: 0 var(--m); margin-bottom: 12px; } .pg .lede { padding: 0 var(--m); margin-bottom: 32px; max-width: 60ch; } .pg .plans { margin-top: 0; } .pg .fine { padding: 0 var(--m); margin-top: 24px; }
+.dls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 var(--m); } .dls .dl { margin: 0; } @media (max-width: 860px) { .dls { grid-template-columns: 1fr 1fr; } }
+.badge { display: inline-block; padding: 4px 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; } .badge.max { background: var(--accent); }
+.pg .box { margin: 28px var(--m) 0; padding: 24px; background: var(--surface); max-width: 760px; } .pg .box code.lic { display: block; word-break: break-all; margin: 10px 0; font-size: 14px; }</style>
+</head>
+<body>
+<header class="nav">
+  <a class="wordmark" href="/" aria-label="TokenOtter home"><i></i>tokenotter</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/#pricing">Plans</a></li>
+    <li><a href="plans.html">Download</a></li>
+    <li><a class="btn small" href="login.html" id="navin">Sign in</a></li>
+  </ul></nav>
+</header>
+<main class="pg">
+  <h1>Choose a plan to download.</h1>
+  <p class="lede">Both start with a free account. Free stays free. You can upgrade to Max later, from the download page.</p>
+  <div class="plans">
+    <div class="plan free">
+      <div class="ph"><b>Free</b><span class="amt"><sup>$</sup>0</span><small>for one person, forever</small></div>
+      <ul>
+        <li>Exact cost meter on every call</li>
+        <li>Per-run budget with the pause card</li>
+        <li>Loop stops and checkpoint to a WIP branch</li>
+        <li>Forecast, accuracy score and the MCP server</li>
+      </ul>
+      <p class="lim">Limits: one run at a time, 30 days of history in reports, per-run budgets only.</p>
+      <a class="btn" href="login.html?plan=free#signup">Continue with Free</a>
+    </div>
+    <div class="plan max">
+      <div class="ph"><b>Max</b><span class="amt"><sup>$</sup>4</span><small>a month, no limits</small></div>
+      <ul>
+        <li>Everything in Free</li>
+        <li>As many agents in parallel as you run</li>
+        <li>Daily and monthly caps, on top of per-run budgets</li>
+        <li>Full history, kept as long as you like</li>
+      </ul>
+      <p class="lim">Billed monthly in rupees (₹349, about $4) through Razorpay. Cancel any time. 7-day refund.</p>
+      <a class="btn light" href="login.html?plan=max#signup">Continue with Max</a>
+    </div>
+  </div>
+  <p class="fine">Already have an account? <a href="login.html">Sign in</a>.</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script>
+(() => { const c = window.TOKENOTTER || {}; if (!c.supabaseUrl || !window.supabase) return;
+  window.supabase.createClient(c.supabaseUrl, c.supabaseKey).auth.getSession().then(({ data }) => { if (data.session) { const n = document.getElementById('navin'); n.textContent = 'Account'; n.href = 'download.html'; document.querySelectorAll('.plan .btn').forEach((b) => { b.href = 'download.html' + (b.href.includes('plan=max') ? '?plan=max' : ''); }); } }); })();
+</script>
+</body>
+</html>

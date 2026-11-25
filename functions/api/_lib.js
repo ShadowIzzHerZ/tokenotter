@@ -13,8 +13,8 @@ export function api(fn) {
   return async ({ request, env }) => {
     const h = { 'Content-Type': 'application/json' };
     const o = request.headers.get('Origin');
-    const allowed = (env.ALLOWED_ORIGINS || 'https://shadowizzherz.github.io').split(',');
-    if (o && (allowed.includes(o) || o.endsWith('.pages.dev'))) {
+    const allowed = (env.ALLOWED_ORIGINS || '').split(',').filter(Boolean);
+    if (o && allowed.includes(o)) {
       Object.assign(h, { 'Access-Control-Allow-Origin': o, Vary: 'Origin', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type' });
     }
     const send = (status, data) => new Response(data === null ? null : JSON.stringify(data), { status, headers: h });
@@ -26,7 +26,8 @@ export function api(fn) {
       const r = await fn(body || {}, env, request);
       return Array.isArray(r) ? send(r[0], r[1]) : send(200, r);
     } catch (e) {
-      return send(e.status || 500, { error: e.message });
+      if (!e.status) console.error(e);
+      return send(e.status || 500, { error: e.status ? e.message : 'Something went wrong' });
     }
   };
 }
@@ -42,7 +43,7 @@ async function rz(env, path, init) {
   const data = await r.json().catch(() => ({}));
   if (r.status === 401) throw fail('Razorpay rejected the API keys', 401);
   if (!r.ok && init?.method !== 'POST' && (r.status === 404 || r.status === 400)) throw fail('Subscription not found', 400);
-  if (!r.ok) throw fail(data?.error?.description || 'Razorpay request failed', 500);
+  if (!r.ok) throw fail('Razorpay request failed', 500);
   return data;
 }
 export const razorpayGet = (env, path) => rz(env, path);
@@ -110,4 +111,15 @@ export function describe(sub, accessUntil) {
     accessUntil: accessUntil && accessUntil > now ? accessUntil : null,
     canCancel: state !== 'cancelled',
   };
+}
+
+// Shared by verify-payment and license-refresh: only a live subscription earns a key, and the key never
+// outlasts the paid-through date plus 7 days for the next charge to land. Returns { exp } or { error }.
+const LIVE = new Set(['active', 'authenticated']);
+export function paidCap(sub) {
+  if (!LIVE.has(sub.status)) return { error: 'Subscription is ' + sub.status + '; renew it to keep Max' };
+  const paidThrough = Math.max(sub.current_end || 0, sub.charge_at || 0);
+  const exp = paidThrough ? paidThrough + 7 * 86400 : undefined;
+  if (exp && exp < Date.now() / 1000) return { error: 'Subscription is past its paid period; renew it to keep Max' };
+  return { exp };
 }

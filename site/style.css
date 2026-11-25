@@ -484,3 +484,4 @@ html { scroll-behavior: smooth; }
 .acct .btn.ghost { background: var(--bg); color: var(--ink); }
 .acct .btn.ghost:hover { background: var(--ink); color: var(--bg); }
 .btn:disabled { opacity: .6; cursor: wait; }
+.section[id], section[id] { scroll-margin-top: 96px; }

@@ -7,7 +7,7 @@ Install: download the .zip for your system from [Releases](https://www.tokenotte
 Or from a terminal (macOS / Linux):
 
 ```bash
-curl -fsSL https://tokenotter.com/install.sh | sh
+curl -fsSL https://www.tokenotter.com/install.sh | sh
 ```
 
 Windows and all binaries: [Releases](https://www.tokenotter.com/#download). Each release has `checksums.txt` (SHA-256).

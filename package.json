@@ -1,1 +1,1 @@
-{ "name": "tokenotter-site", "private": true, "type": "module", "engines": { "node": ">=18" }, "scripts": { "start": "node server.mjs", "dev": "wrangler pages dev site", "deploy": "wrangler pages deploy site --project-name tokenotter" } }
+{ "name": "tokenotter-site", "private": true, "type": "module", "engines": { "node": ">=18" }, "scripts": { "test": "node --test test/", "dev": "wrangler pages dev site", "deploy": "wrangler pages deploy site --project-name tokenotter" } }

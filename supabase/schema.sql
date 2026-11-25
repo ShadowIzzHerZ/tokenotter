@@ -54,3 +54,13 @@ grant select on public.api_keys, public.usage_events to service_role;
 grant insert on public.usage_events to service_role;
 grant select, insert, delete on public.api_keys to authenticated;
 grant select on public.usage_events, public.project_totals, public.daily_totals to authenticated;
+
+-- At most 20 API keys per account.
+create function public.limit_api_keys() returns trigger language plpgsql set search_path = '' as $$
+begin
+  if (select count(*) from public.api_keys where user_id = new.user_id) >= 20 then
+    raise exception 'API key limit reached (20)';
+  end if;
+  return new;
+end $$;
+create trigger api_keys_limit before insert on public.api_keys for each row execute function public.limit_api_keys();

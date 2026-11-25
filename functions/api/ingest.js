@@ -5,7 +5,7 @@ import { api, b64u } from './_lib.js';
 
 const MAX_EVENTS = 500;
 const bad = (m) => Object.assign(new Error(m), { status: 400 });
-const num = (v, name) => { const n = Number(v ?? 0); if (!Number.isFinite(n) || n < 0 || n > 1e12) throw bad(name + ' must be a non-negative number'); return n; };
+const num = (v, name, max = 1e8) => { const n = Number(v ?? 0); if (!Number.isFinite(n) || n < 0 || n > max) throw bad(name + ' must be a non-negative number'); return n; };
 const str = (v, name, req) => { const s = String(v ?? ''); if ((req && !s) || s.length > 200) throw bad(name + ' is missing or longer than 200 characters'); return s; };
 
 export const onRequest = api(async (b, env, request) => {
@@ -26,8 +26,8 @@ export const onRequest = api(async (b, env, request) => {
     ts: (() => { const d = new Date(e.ts); if (isNaN(d)) throw bad('ts must be a date'); return d.toISOString(); })(),
     project: str(e.project, 'project', true),
     model: str(e.model, 'model'),
-    input_tokens: Math.round(num(e.input_tokens, 'input_tokens')),
-    output_tokens: Math.round(num(e.output_tokens, 'output_tokens')),
+    input_tokens: Math.round(num(e.input_tokens, 'input_tokens', 1e15)),
+    output_tokens: Math.round(num(e.output_tokens, 'output_tokens', 1e15)),
     cost_usd: num(e.cost_usd, 'cost_usd'),
     saved_usd: num(e.saved_usd, 'saved_usd'),
     could_save_usd: num(e.could_save_usd, 'could_save_usd'),

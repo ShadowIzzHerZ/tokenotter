@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Download — TokenOtter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=17">
+<style>main.pg { padding: 120px 0 80px; } .pg h1 { font-size: var(--step-head); padding: 0 var(--m); margin-bottom: 12px; } .pg .lede { padding: 0 var(--m); margin-bottom: 32px; max-width: 60ch; } .pg .plans { margin-top: 0; } .pg .fine { padding: 0 var(--m); margin-top: 24px; }
+.dls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 var(--m); } .dls .dl { margin: 0; } @media (max-width: 860px) { .dls { grid-template-columns: 1fr 1fr; } }
+.badge { display: inline-block; padding: 4px 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; } .badge.max { background: var(--accent); }
+.pg .box { margin: 28px var(--m) 0; padding: 24px; background: var(--surface); max-width: 760px; } .pg .box code.lic { display: block; word-break: break-all; margin: 10px 0; font-size: 14px; }</style>
+</head>
+<body>
+<header class="nav">
+  <a class="wordmark" href="/" aria-label="TokenOtter home"><i></i>tokenotter</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/#pricing">Plans</a></li>
+    <li><a href="plans.html">Download</a></li>
+    <li><a class="btn small" href="login.html" id="navin">Sign in</a></li>
+  </ul></nav>
+</header>
+<main class="pg">
+  <h1>Download TokenOtter <span class="badge" id="badge" hidden></span></h1>
+  <p class="lede" id="who">Checking your account…</p>
+  <div class="dls" id="dls" hidden>
+    <a class="dl" href="download/TokenOtter-v0.3.0-macOS-Apple-Silicon.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
+    <a class="dl" href="download/TokenOtter-v0.3.0-macOS-Intel.zip"><b>macOS</b><span>Intel · .zip</span></a>
+    <a class="dl" href="download/TokenOtter-v0.3.0-Windows-x64.zip"><b>Windows</b><span>x64 · .zip</span></a>
+    <a class="dl" href="download/TokenOtter-v0.3.0-Linux-x64.zip"><b>Linux</b><span>x64 · .zip</span></a>
+  </div>
+  <p class="fine" id="how" hidden>Unzip and double-click the installer. It sets up TokenOtter, links the MCP server to Claude Code and the Claude desktop app, and asks for a Max key if you have one.</p>
+  <div class="box" id="up" hidden>
+    <b>Upgrade to Max</b>
+    <p>$4 a month (₹349) through Razorpay. Parallel runs, daily and monthly caps and full history. Cancel any time.</p>
+    <button class="btn" id="buy" type="button">Pay for Max</button>
+    <p id="pay-msg" role="status" aria-live="polite"></p>
+  </div>
+  <div class="box" id="lic" hidden><b>Your Max license key</b><code class="lic" id="key"></code><button class="btn small" id="cp" type="button">Copy key</button><p>Paste it into the installer, or run: <code>tokenotter license activate &lt;key&gt;</code>. Manage or cancel on the <a href="account.html">subscription page</a>.</p></div>
+  <p class="fine"><a href="dashboard.html">Dashboard</a> · <a href="#" id="out">Sign out</a></p>
+</main>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const c = window.TOKENOTTER || {};
+  if (!c.supabaseUrl || !window.supabase) { $('who').textContent = 'Accounts are not switched on yet.'; return; }
+  const sb = window.supabase.createClient(c.supabaseUrl, c.supabaseKey);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { location.replace('plans.html'); return; }
+  const meta = session.user.user_metadata || {};
+  const isMax = meta.plan === 'max' && meta.license;
+  $('who').textContent = 'Signed in as ' + session.user.email + '. You are on the ' + (isMax ? 'Max' : 'Free') + ' plan.';
+  const b = $('badge'); b.hidden = false; b.textContent = isMax ? 'Max' : 'Free'; b.className = 'badge' + (isMax ? ' max' : '');
+  $('dls').hidden = false; $('how').hidden = false;
+  $('out').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.href = '/'; };
+  const showKey = (k) => { $('key').textContent = k; $('lic').hidden = false; $('up').hidden = true; try { localStorage.setItem('tokenotter-license', k); } catch {} };
+  $('cp').onclick = async () => { try { await navigator.clipboard.writeText($('key').textContent); $('cp').textContent = 'Copied'; } catch { $('cp').textContent = 'Select it'; } };
+  if (isMax) return showKey(meta.license);
+  $('up').hidden = false;
+  if (new URLSearchParams(location.search).get('plan') === 'max') $('up').scrollIntoView();
+  const msg = (t) => { $('pay-msg').textContent = t; };
+  const post = async (path, body) => {
+    const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'Something went wrong (' + r.status + ')');
+    return j;
+  };
+  $('buy').onclick = async () => {
+    if (!window.Razorpay) return msg('The payment window could not load. Check your connection and try again.');
+    $('buy').disabled = true; msg('Opening checkout...');
+    try {
+      const { subscription_id, key_id } = await post('/api/create-subscription');
+      const rzp = new window.Razorpay({
+        key: key_id, subscription_id, name: 'TokenOtter', description: 'TokenOtter Max, monthly', theme: { color: '#d92b21' }, prefill: { email: session.user.email },
+        handler: async (r) => {
+          msg('Confirming payment...');
+          try {
+            const v = await post('/api/verify-payment', r);
+            const u = await sb.auth.updateUser({ data: { plan: 'max', license: v.license } });
+            if (u.error) msg('Paid, but we could not save it to your account: ' + u.error.message + '. Your key is shown below; keep it.');
+            else msg('');
+            showKey(v.license);
+          } catch (e) { msg('We could not confirm this payment: ' + e.message + '. You have not been marked as paid.'); $('buy').disabled = false; }
+        },
+        modal: { ondismiss: () => { msg('Checkout closed. You have not been charged.'); $('buy').disabled = false; } },
+      });
+      rzp.on('payment.failed', (e) => { msg('Payment failed: ' + (e.error?.description || 'unknown error') + '.'); $('buy').disabled = false; });
+      rzp.open(); msg('');
+    } catch (e) { msg(e.message); $('buy').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>

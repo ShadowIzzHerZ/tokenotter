@@ -267,62 +267,6 @@
     }, 90);
   }
 
-  /* ---------- Max checkout (Razorpay Subscriptions) ----------
-     The API runs as serverless functions. On the same host use /api; elsewhere set
-     <meta name="tokenotter-api" content="https://your-app.vercel.app">. */
-  const apiBase = (document.querySelector('meta[name="tokenotter-api"]')?.content || '').replace(/\/$/, '');
-  const payMsg = (t) => { $('pay-msg').textContent = t; };
-  // Shows the Max key with a copy button and the one command that activates it.
-  function showLicense(key) {
-    const m = $('pay-msg');
-    m.replaceChildren();
-    const p1 = document.createElement('span'); p1.textContent = 'Payment confirmed. Welcome to Max. Your license key, also saved in this browser:';
-    const code = document.createElement('code'); code.className = 'lic'; code.textContent = key;
-    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy key';
-    btn.onclick = async () => { try { await navigator.clipboard.writeText(key); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select it'; } };
-    const p2 = document.createElement('span'); p2.textContent = 'Paste it into the TokenOtter installer, or run: tokenotter license activate <key>';
-    m.append(p1, code, btn, p2);
-    try { localStorage.setItem('tokenotter-license', key); } catch {}
-  }
-  async function post(path, body) {
-    const r = await fetch(apiBase + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.error || 'Something went wrong (' + r.status + ')');
-    return j;
-  }
-  $('buy-max').addEventListener('click', async () => {
-    const btn = $('buy-max');
-    if (!apiBase && location.hostname.endsWith('github.io')) {
-      $('pay-msg').innerHTML = 'Checkout opens here soon. Until then, <a href="login.html#signup">join the Max list</a>.';
-      return;
-    }
-    if (!window.Razorpay) return payMsg('The payment window could not load. Check your connection and try again.');
-    btn.disabled = true; payMsg('Opening checkout...');
-    try {
-      const { subscription_id, key_id } = await post('/api/create-subscription');
-      const rzp = new window.Razorpay({
-        key: key_id,
-        subscription_id,
-        name: 'TokenOtter',
-        description: 'TokenOtter Max, monthly',
-        theme: { color: '#d92b21' },
-        handler: async (r) => {
-          payMsg('Confirming payment...');
-          try {
-            const v = await post('/api/verify-payment', r);
-            showLicense(v.license);
-          } catch (e) { payMsg('We could not confirm this payment: ' + e.message + '. You have not been marked as paid.'); }
-        },
-        modal: { ondismiss: () => { payMsg('Checkout closed. You have not been charged.'); btn.disabled = false; } },
-      });
-      rzp.on('payment.failed', (e) => { payMsg('Payment failed: ' + (e.error?.description || 'unknown error') + '.'); btn.disabled = false; });
-      rzp.open();
-      payMsg('');
-    } catch (e) {
-      payMsg(e.message); btn.disabled = false;
-    }
-  });
-
   /* ---------- setup dialog ---------- */
   let agent = 'claude';
   const cmd = $('cmd');
