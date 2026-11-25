@@ -13,6 +13,10 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
 http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
   res.status = (c) => { res.statusCode = c; return res; };
+  // Same behaviour the old Cloudflare Worker had: www goes to the bare domain, login stays out of search.
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(':')[0];
+  if (host === 'www.tokenotter.com') { res.writeHead(301, { Location: 'https://tokenotter.com' + req.url }); return res.end(); }
+  if (url.pathname === '/login' || url.pathname === '/login.html') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.json = (o) => { res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(o)); };
   if (url.pathname.startsWith('/api/')) {
     const name = path.basename(url.pathname);
