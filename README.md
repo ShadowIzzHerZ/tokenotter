@@ -24,6 +24,6 @@ Copyright (c) 2026 Soham Ghosh. All rights reserved.
 
 ## Payments (Razorpay, Max plan)
 
-Serverless functions in `api/` (Vercel): `POST /api/create-subscription` starts a Max subscription on `RAZORPAY_PLAN_ID`; `POST /api/verify-payment` checks the Razorpay signature (HMAC-SHA256 of `payment_id|subscription_id`) and succeeds only on a match. After a verified payment it returns a Max license key; `POST /api/license-refresh` renews a key while the subscription is active. Keys live only in environment variables, never in this repo: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, `LICENSE_SIGNING_KEY`.
+Functions in `api/`, served by `server.mjs` on Antideploy (app id in `.antideploy.json`): `POST /api/create-subscription` starts a Max subscription on `RAZORPAY_PLAN_ID`; `POST /api/verify-payment` checks the Razorpay signature (HMAC-SHA256 of `payment_id|subscription_id`) and succeeds only on a match. After a verified payment it returns a Max license key; `POST /api/license-refresh` renews a key while the subscription is active. Keys live only in environment variables, never in this repo: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, `LICENSE_SIGNING_KEY`.
 
-Local test: create `.env` with `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, then `node dev.mjs` and open http://localhost:3000.
+Local test: create `.env` with `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, then `node server.mjs` and open http://localhost:3000.

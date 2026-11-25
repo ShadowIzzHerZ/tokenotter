@@ -1,5 +1,5 @@
-// Local dev server: serves site/ and runs api/*.js like Vercel does. Loads .env.
-// Usage: node dev.mjs   then open http://localhost:3000
+// Server: serves site/ and runs api/*.js (Vercel-style handlers). Loads .env when present.
+// Local: node server.mjs, then open http://localhost:3000. In production the platform sets PORT.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,4 +26,4 @@ http.createServer(async (req, res) => {
   if (!p.startsWith(path.resolve('site')) || !fs.existsSync(p)) return res.status(404).end('not found');
   res.setHeader('Content-Type', types[path.extname(p)] || 'application/octet-stream');
   fs.createReadStream(p).pipe(res);
-}).listen(3000, () => console.log('http://localhost:3000'));
+}).listen(+process.env.PORT || 3000, '0.0.0.0', () => console.log('listening on ' + (process.env.PORT || 3000)));
