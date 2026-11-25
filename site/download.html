@@ -58,7 +58,7 @@
   $('who').textContent = 'Signed in as ' + session.user.email + '. You are on the ' + (isMax ? 'Max' : 'Free') + ' plan.';
   const b = $('badge'); b.hidden = false; b.textContent = isMax ? 'Max' : 'Free'; b.className = 'badge' + (isMax ? ' max' : '');
   $('dls').hidden = false; $('how').hidden = false;
-  $('out').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.href = '/'; };
+  $('out').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); try { localStorage.removeItem('tokenotter-license'); } catch {} location.href = '/'; };
   const showKey = (k) => { $('key').textContent = k; $('lic').hidden = false; $('up').hidden = true; try { localStorage.setItem('tokenotter-license', k); } catch {} };
   $('cp').onclick = async () => { try { await navigator.clipboard.writeText($('key').textContent); $('cp').textContent = 'Copied'; } catch { $('cp').textContent = 'Select it'; } };
   if (isMax) return showKey(meta.license);
