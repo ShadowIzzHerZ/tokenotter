@@ -23,6 +23,16 @@ export function cors(req, res) {
   return false;
 }
 
+export async function razorpayGet(path) {
+  const { id, secret } = creds();
+  const r = await fetch('https://api.razorpay.com/v1' + path, { headers: { Authorization: 'Basic ' + Buffer.from(id + ':' + secret).toString('base64') } });
+  const data = await r.json().catch(() => ({}));
+  if (r.status === 401) throw Object.assign(new Error('Razorpay rejected the API keys'), { status: 401 });
+  if (r.status === 404 || r.status === 400) throw Object.assign(new Error('Subscription not found'), { status: 400 });
+  if (!r.ok) throw Object.assign(new Error(data?.error?.description || 'Razorpay request failed'), { status: 500 });
+  return data;
+}
+
 export async function razorpay(path, body) {
   const { id, secret } = creds();
   const r = await fetch('https://api.razorpay.com/v1' + path, {

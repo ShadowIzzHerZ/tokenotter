@@ -2,7 +2,9 @@
 
 Spend firewall for AI coding agents. Website: https://shadowizzherz.github.io/pitstop/
 
-Install (macOS / Linux):
+Install: download the .zip for your system from [Releases](https://github.com/ShadowIzzHerZ/pitstop/releases/latest), unzip it and double-click the installer. It links the MCP server to Claude Code and the Claude desktop app and asks for a Max key.
+
+Or from a terminal (macOS / Linux):
 
 ```bash
 curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh
@@ -22,6 +24,6 @@ Copyright (c) 2026 Soham Ghosh. All rights reserved.
 
 ## Payments (Razorpay, Max plan)
 
-Serverless functions in `api/` (Vercel): `POST /api/create-subscription` starts a Max subscription on `RAZORPAY_PLAN_ID`; `POST /api/verify-payment` checks the Razorpay signature (HMAC-SHA256 of `payment_id|subscription_id`) and succeeds only on a match. Keys live only in environment variables, never in this repo.
+Serverless functions in `api/` (Vercel): `POST /api/create-subscription` starts a Max subscription on `RAZORPAY_PLAN_ID`; `POST /api/verify-payment` checks the Razorpay signature (HMAC-SHA256 of `payment_id|subscription_id`) and succeeds only on a match. After a verified payment it returns a Max license key; `POST /api/license-refresh` renews a key while the subscription is active. Keys live only in environment variables, never in this repo: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, `LICENSE_SIGNING_KEY`.
 
 Local test: create `.env` with `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_PLAN_ID`, then `node dev.mjs` and open http://localhost:3000.

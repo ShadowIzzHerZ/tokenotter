@@ -1,0 +1,30 @@
+// Issues Pitstop Max license keys. Same format the binary checks:
+// "PITSTOP1." + base64url(payload JSON) + "." + base64url(ed25519 signature of that payload).
+// The signing key comes only from LICENSE_SIGNING_KEY (base64 32-byte seed), never this repo.
+import crypto from 'node:crypto';
+
+const PKCS8_ED25519 = Buffer.from('302e020100300506032b657004220420', 'hex');
+const DAYS = 35; // a key outlives one billing month; it is refreshed while the subscription stays active
+
+function signingKey() {
+  const seed = Buffer.from(process.env.LICENSE_SIGNING_KEY || '', 'base64');
+  if (seed.length !== 32) throw Object.assign(new Error('Licensing is not configured'), { status: 500 });
+  return crypto.createPrivateKey({ key: Buffer.concat([PKCS8_ED25519, seed]), format: 'der', type: 'pkcs8' });
+}
+
+export function issueLicense(subscriptionId) {
+  const now = Math.floor(Date.now() / 1000);
+  const payload = Buffer.from(JSON.stringify({ plan: 'max', sub: subscriptionId, iat: now, exp: now + DAYS * 86400 })).toString('base64url');
+  const sig = crypto.sign(null, Buffer.from(payload), signingKey()).toString('base64url');
+  return 'PITSTOP1.' + payload + '.' + sig;
+}
+
+// readLicense checks a key's signature (expired keys are fine here: refresh renews them)
+// and returns its claims, or null.
+export function readLicense(key) {
+  const m = /^PITSTOP1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(String(key || '').trim());
+  if (!m) return null;
+  const pub = crypto.createPublicKey(signingKey());
+  if (!crypto.verify(null, Buffer.from(m[1]), pub, Buffer.from(m[2], 'base64url'))) return null;
+  try { return JSON.parse(Buffer.from(m[1], 'base64url').toString()); } catch { return null; }
+}

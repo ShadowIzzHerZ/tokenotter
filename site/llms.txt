@@ -4,7 +4,8 @@
 
 ## Install
 
-- macOS / Linux: `curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh`
+- Download the .zip for your system from https://github.com/ShadowIzzHerZ/pitstop/releases/latest, unzip, and run the installer (it links the MCP server to Claude Code and the Claude desktop app)
+- Or macOS / Linux: `curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh`
 - Windows and all binaries: https://github.com/ShadowIzzHerZ/pitstop/releases/latest
 - Then `pitstop init --budget 5`, `pitstop serve`, `pitstop run -- claude`
 - MCP server: `claude mcp add pitstop -- ~/.local/bin/pitstop mcp` (tools: report_progress, run_status, list_runs)
@@ -12,7 +13,7 @@
 ## Plans
 
 - Free: one person, one run at a time, 30 days of history, per-run budgets.
-- Max: $4/month, no limits. Not on sale yet.
+- Max: $4/month (₹349), no limits. Activate with `pitstop license activate <key>`.
 
 ## Tested (simulated runs, not real provider traffic)
 

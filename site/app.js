@@ -216,16 +216,17 @@
   reveal();
 
   /* ---------- hero install tabs and copy ---------- */
-  const icmd = $('icmd');
-  document.querySelectorAll('.itabs button').forEach((b) => b.addEventListener('click', () => {
-    document.querySelectorAll('.itabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
-    icmd.textContent = b.dataset.cmd;
-    $('icopy').textContent = 'Copy';
-  }));
-  $('icopy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(icmd.textContent); $('icopy').textContent = 'Copied'; }
-    catch { $('icopy').textContent = 'Select it'; }
-  });
+  // One-line install (terminal users) and the MCP link command: copy on click.
+  for (const [id, text] of [['icopy', () => $('icopy').dataset.cmd], ['mcpcopy', () => $('mcpcmd').textContent]]) {
+    const b = $(id);
+    if (!b) continue;
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); b.textContent = 'Copied'; }
+      catch { b.textContent = text(); }
+      setTimeout(() => { b.textContent = label; }, 2000);
+    });
+  }
 
   /* ---------- loop-cost calculator (prices per million tokens) ---------- */
   const usd0 = (v) => '$' + (v >= 100 ? Math.round(v).toLocaleString() : v.toFixed(2));
@@ -271,6 +272,18 @@
      <meta name="pitstop-api" content="https://your-app.vercel.app">. */
   const apiBase = (document.querySelector('meta[name="pitstop-api"]')?.content || '').replace(/\/$/, '');
   const payMsg = (t) => { $('pay-msg').textContent = t; };
+  // Shows the Max key with a copy button and the one command that activates it.
+  function showLicense(key) {
+    const m = $('pay-msg');
+    m.replaceChildren();
+    const p1 = document.createElement('span'); p1.textContent = 'Payment confirmed. Welcome to Max. Your license key, also saved in this browser:';
+    const code = document.createElement('code'); code.className = 'lic'; code.textContent = key;
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy key';
+    btn.onclick = async () => { try { await navigator.clipboard.writeText(key); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select it'; } };
+    const p2 = document.createElement('span'); p2.textContent = 'Paste it into the Pitstop installer, or run: pitstop license activate <key>';
+    m.append(p1, code, btn, p2);
+    try { localStorage.setItem('pitstop-license', key); } catch {}
+  }
   async function post(path, body) {
     const r = await fetch(apiBase + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
     const j = await r.json().catch(() => ({}));
@@ -296,8 +309,8 @@
         handler: async (r) => {
           payMsg('Confirming payment...');
           try {
-            await post('/api/verify-payment', r);
-            payMsg('Payment confirmed. Welcome to Max. We will email your license key.');
+            const v = await post('/api/verify-payment', r);
+            showLicense(v.license);
           } catch (e) { payMsg('We could not confirm this payment: ' + e.message + '. You have not been marked as paid.'); }
         },
         modal: { ondismiss: () => { payMsg('Checkout closed. You have not been charged.'); btn.disabled = false; } },
