@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sign in — Pitstop</title>
+<title>Sign in — TokenOtter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -49,8 +49,8 @@
 </head>
 <body>
 <main class="auth">
-  <section class="side" aria-label="Pitstop">
-    <a class="wordmark" href="index.html"><i></i>pitstop</a>
+  <section class="side" aria-label="TokenOtter">
+    <a class="wordmark" href="index.html"><i></i>tokenotter</a>
     <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
       <line class="bud" x1="0" x2="1000" y1="90" y2="90"/>
       <path class="line" d="M0 380 L80 370 L150 352 L230 340 L300 318 L360 300 L430 270 L500 246 L560 214 L620 182 L680 150 L720 128"/>
@@ -81,7 +81,7 @@
         <button class="btn gh" type="button" id="gh">Continue with GitHub</button>
         <div class="msg" id="msg" role="status"></div>
       </form>
-      <p class="back"><a href="index.html">Back to Pitstop</a></p>
+      <p class="back"><a href="index.html">Back to TokenOtter</a></p>
     </div>
   </section>
 </main>
@@ -90,7 +90,7 @@
   const $ = (id) => document.getElementById(id);
   const msg = $('msg');
   const say = (html) => { msg.innerHTML = html; msg.classList.add('show'); };
-  const local = 'Run it locally now, no account: <code>pitstop init</code> then <code>pitstop run -- claude</code>.';
+  const local = 'Run it locally now, no account: <code>tokenotter init</code> then <code>tokenotter run -- claude</code>.';
   function mode(up) {
     $('t-in').setAttribute('aria-selected', !up); $('t-up').setAttribute('aria-selected', up);
     $('f-h').textContent = up ? 'Join the Max list' : 'Sign in to Max';
@@ -108,7 +108,7 @@
     const email = $('email');
     if (!email.checkValidity()) { email.focus(); say('Enter a valid email address.'); return; }
     if ($('t-up').getAttribute('aria-selected') === 'true') {
-      location.href = 'mailto:prakharsaraswat258@gmail.com?cc=ssohamranjan@gmail.com&subject=' + encodeURIComponent('Pitstop Max waitlist') + '&body=' + encodeURIComponent('Please add ' + email.value + ' to the Max list.');
+      location.href = 'mailto:prakharsaraswat258@gmail.com?cc=ssohamranjan@gmail.com&subject=' + encodeURIComponent('TokenOtter Max waitlist') + '&body=' + encodeURIComponent('Please add ' + email.value + ' to the Max list.');
       say('Your mail app should open with the request ready to send. ' + local);
     } else {
       say('Max is not on sale yet, so there are no accounts to sign in to. ' + local);

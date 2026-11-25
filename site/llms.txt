@@ -1,19 +1,19 @@
-# Pitstop
+# TokenOtter
 
 > Spend firewall for AI coding agents. A local proxy in front of the Anthropic and OpenAI APIs that meters every call's cost exactly, enforces budgets, stops loops, and pauses a run on a decision card when the forecast says it won't fit. Stopping saves the work to a WIP git branch.
 
 ## Install
 
-- Download the .zip for your system from https://github.com/ShadowIzzHerZ/pitstop/releases/latest, unzip, and run the installer (it links the MCP server to Claude Code and the Claude desktop app)
-- Or macOS / Linux: `curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh`
-- Windows and all binaries: https://github.com/ShadowIzzHerZ/pitstop/releases/latest
-- Then `pitstop init --budget 5`, `pitstop serve`, `pitstop run -- claude`
-- MCP server: `claude mcp add pitstop -- ~/.local/bin/pitstop mcp` (tools: report_progress, run_status, list_runs)
+- Download the .zip for your system from https://github.com/ShadowIzzHerZ/tokenotter/releases/latest, unzip, and run the installer (it links the MCP server to Claude Code and the Claude desktop app)
+- Or macOS / Linux: `curl -fsSL https://tokenotter.com/install.sh | sh`
+- Windows and all binaries: https://github.com/ShadowIzzHerZ/tokenotter/releases/latest
+- Then `tokenotter init --budget 5`, `tokenotter serve`, `tokenotter run -- claude`
+- MCP server: `claude mcp add tokenotter -- ~/.local/bin/tokenotter mcp` (tools: report_progress, run_status, list_runs)
 
 ## Plans
 
 - Free: one person, one run at a time, 30 days of history, per-run budgets.
-- Max: $4/month (₹349), no limits. Activate with `pitstop license activate <key>`.
+- Max: $4/month (₹349), no limits. Activate with `tokenotter license activate <key>`.
 
 ## Tested (simulated runs, not real provider traffic)
 

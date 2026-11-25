@@ -17,7 +17,7 @@
     target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }));
 
-  /* ---------- the story: 200 days of AI gains, a runaway agent, and the Pitstop line ---------- */
+  /* ---------- the story: 200 days of AI gains, a runaway agent, and the TokenOtter line ---------- */
   let seed = 11;
   const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const D = 200, PEAK = 150, CRASH_END = 172, PAUSE = 147;
@@ -81,7 +81,7 @@
   const caps = [
     'Your agents ship work. The gains add up.',
     'Then one agent loops all weekend. The bill eats the gains.',
-    'With Pitstop, that run pauses at the top and asks you first.',
+    'With TokenOtter, that run pauses at the top and asks you first.',
   ];
   function render(t) {
     if (!chart) return;
@@ -100,7 +100,7 @@
     }
     if (rPs !== last.ps) {
       ps.setData(rPs < 0 ? [] : saved.filter((p) => p.i <= rPs).map((p) => ({ time: T(p.i), value: p.v })));
-      ps.setMarkers(rPs < 0 ? [] : [{ time: T(PAUSE), position: 'aboveBar', color: '#f0a030', shape: 'arrowDown', text: 'Pitstop paused here' }]);
+      ps.setMarkers(rPs < 0 ? [] : [{ time: T(PAUSE), position: 'aboveBar', color: '#f0a030', shape: 'arrowDown', text: 'TokenOtter paused here' }]);
       last.ps = rPs;
     }
     const rEnd = Math.max(rUp, rDn);
@@ -159,12 +159,12 @@
 
   /* ---------- decision card ---------- */
   $('c-go').addEventListener('click', () => { $('c-note').textContent = 'Budget raised to $18.50. The agent resumes in seconds.'; });
-  $('c-stop').addEventListener('click', () => { $('c-note').textContent = 'Saved to pitstop/wip/1124-2050. Resume: pitstop resume 1124-2050'; });
+  $('c-stop').addEventListener('click', () => { $('c-note').textContent = 'Saved to tokenotter/wip/1124-2050. Resume: tokenotter resume 1124-2050'; });
 
   /* ---------- hero terminal ---------- */
   const lines = [
-    ['$ pitstop run -- claude', ''],
-    ['pitstop run 1124-2050  repo=checkout-service branch=main', 'dim'],
+    ['$ tokenotter run -- claude', ''],
+    ['tokenotter run 1124-2050  repo=checkout-service branch=main', 'dim'],
     ['> Add retries to the payment webhook', ''],
     ['  done  Read webhook handler', 'dim'],
     ['  done  Write failing test', 'dim'],
@@ -269,8 +269,8 @@
 
   /* ---------- Max checkout (Razorpay Subscriptions) ----------
      The API runs as serverless functions. On the same host use /api; elsewhere set
-     <meta name="pitstop-api" content="https://your-app.vercel.app">. */
-  const apiBase = (document.querySelector('meta[name="pitstop-api"]')?.content || '').replace(/\/$/, '');
+     <meta name="tokenotter-api" content="https://your-app.vercel.app">. */
+  const apiBase = (document.querySelector('meta[name="tokenotter-api"]')?.content || '').replace(/\/$/, '');
   const payMsg = (t) => { $('pay-msg').textContent = t; };
   // Shows the Max key with a copy button and the one command that activates it.
   function showLicense(key) {
@@ -280,9 +280,9 @@
     const code = document.createElement('code'); code.className = 'lic'; code.textContent = key;
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'copy'; btn.textContent = 'Copy key';
     btn.onclick = async () => { try { await navigator.clipboard.writeText(key); btn.textContent = 'Copied'; } catch { btn.textContent = 'Select it'; } };
-    const p2 = document.createElement('span'); p2.textContent = 'Paste it into the Pitstop installer, or run: pitstop license activate <key>';
+    const p2 = document.createElement('span'); p2.textContent = 'Paste it into the TokenOtter installer, or run: tokenotter license activate <key>';
     m.append(p1, code, btn, p2);
-    try { localStorage.setItem('pitstop-license', key); } catch {}
+    try { localStorage.setItem('tokenotter-license', key); } catch {}
   }
   async function post(path, body) {
     const r = await fetch(apiBase + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) });
@@ -303,8 +303,8 @@
       const rzp = new window.Razorpay({
         key: key_id,
         subscription_id,
-        name: 'Pitstop',
-        description: 'Pitstop Max, monthly',
+        name: 'TokenOtter',
+        description: 'TokenOtter Max, monthly',
         theme: { color: '#d92b21' },
         handler: async (r) => {
           payMsg('Confirming payment...');
@@ -329,7 +329,7 @@
   function showCmd() {
     const b = Math.max(1, +$('f-budget').value || 5);
     cmd.replaceChildren();
-    for (const t of ['pitstop init --budget ' + b, 'pitstop serve &', 'pitstop run -- ' + agent]) {
+    for (const t of ['tokenotter init --budget ' + b, 'tokenotter serve &', 'tokenotter run -- ' + agent]) {
       const d = document.createElement('div'); d.textContent = t; cmd.append(d);
     }
   }

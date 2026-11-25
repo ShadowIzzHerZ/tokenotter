@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   if (cors(req, res)) return;
   try {
     const c = readLicense((req.body || {}).key);
-    if (!c || c.plan !== 'max' || !c.sub) return res.status(400).json({ error: 'Not a valid Pitstop license key' });
+    if (!c || c.plan !== 'max' || !c.sub) return res.status(400).json({ error: 'Not a valid TokenOtter license key' });
     const sub = await razorpayGet('/subscriptions/' + encodeURIComponent(c.sub));
     if (!LIVE.has(sub.status)) return res.status(402).json({ error: 'Subscription is ' + sub.status + '; renew it to keep Max' });
     res.status(200).json({ license: issueLicense(c.sub) });

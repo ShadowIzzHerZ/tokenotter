@@ -178,7 +178,7 @@ details p { padding: 0 24px 24px; max-width: 52ch; font-size: 17px; }
 /* footer */
 .foot { background: var(--field-1); color: #fff; padding: 56px var(--m) 28px; }
 .mark { display: flex; gap: 4px; align-items: flex-end; height: 34svh; min-height: 200px; }
-.mark span { flex: 1; display: flex; align-items: center; justify-content: center; font: 700 clamp(44px, 9vw, 150px)/1 var(--display); letter-spacing: -0.04em; color: var(--field-1); background: #fff; }
+.mark span { flex: 1; display: flex; align-items: center; justify-content: center; font: 700 clamp(26px, 7vw, 130px)/1 var(--display); letter-spacing: -0.04em; color: var(--field-1); background: #fff; }
 .mark span:nth-child(odd) { background: var(--accent); color: #fff; }
 .links { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; margin-top: 56px; font-size: 15px; }
 .links div { grid-column: span 2; display: grid; gap: 8px; align-content: start; }
@@ -220,7 +220,7 @@ details p { padding: 0 24px 24px; max-width: 52ch; font-size: 17px; }
   .cta h2 { font-size: 13vw; }
   .cta .l { align-self: start; }
   .mark { height: 22svh; min-height: 130px; }
-  .mark span { font-size: 11vw; }
+  .mark span { font-size: 7.5vw; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,5 @@
 
 ## Deploying this project
-This project is hosted on Antideploy. The application id is in .antideploy.json.
-When the user asks to ship or update it, deploy to Antideploy: follow https://antideploy.com/agent.md,
-or use the Antideploy tools if they are installed. Do not set up another host unless the user asks.
-The account token lives in ~/.antideploy/config.json, outside this repo. Never write it into the project.
+This project is hosted on Vercel (project `tokenotter`, scope token-otter), served at https://www.tokenotter.com.
+When the user asks to ship or update it, run `vercel deploy --prod --yes` from this folder. Secrets (RAZORPAY_*, LICENSE_SIGNING_KEY)
+live in the Vercel project's environment, never in this repo. An older copy runs on Antideploy (id in .antideploy.json); it is no longer the main host.

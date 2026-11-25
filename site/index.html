@@ -2,9 +2,9 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
-<meta name="pitstop-api" content="">
+<meta name="tokenotter-api" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pitstop — know what finishing will cost</title>
+<title>TokenOtter — know what finishing will cost</title>
 <meta name="description" content="Spend firewall for AI coding agents. Pauses a run before it overspends, shows how far along it is and what finishing will likely cost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
 <body>
 
 <header class="nav">
-  <a class="wordmark" href="#top" aria-label="Pitstop home"><i></i>pitstop</a>
+  <a class="wordmark" href="#top" aria-label="TokenOtter home"><i></i>tokenotter</a>
   <nav aria-label="Main">
     <ul>
       <li class="hide"><a href="#chart">How it pauses</a></li>
@@ -23,7 +23,7 @@
       <li class="hide"><a href="#mcp">MCP</a></li>
       <li class="hide"><a href="#tested">Tested</a></li>
       <li class="hide"><a href="#pricing">Pricing</a></li>
-      <li><a href="https://github.com/ShadowIzzHerZ/pitstop/releases">Download</a></li>
+      <li><a href="https://github.com/ShadowIzzHerZ/tokenotter/releases">Download</a></li>
       <li><a class="btn small" href="login.html">Sign in</a></li>
     </ul>
   </nav>
@@ -33,20 +33,20 @@
 
 <section class="hero" aria-labelledby="h1">
   <h1 id="h1" class="rise">Know the cost first.</h1>
-  <p class="lede rise">Pitstop pauses your AI agent before it overspends, shows how far along it is and what finishing will likely cost, then lets you continue or stop without losing work.</p>
+  <p class="lede rise">TokenOtter pauses your AI agent before it overspends, shows how far along it is and what finishing will likely cost, then lets you continue or stop without losing work.</p>
   <div class="act rise">
     <a class="btn red" href="#start">Set a budget</a>
-    <a class="btn ghost" href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest">Download</a>
+    <a class="btn ghost" href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest">Download</a>
   </div>
   <div class="downloads rise">
-    <a class="dl" href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest/download/Pitstop-v0.2.0-macOS-Apple-Silicon.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
-    <a class="dl" href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest/download/Pitstop-v0.2.0-macOS-Intel.zip"><b>macOS</b><span>Intel · .zip</span></a>
-    <a class="dl" href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest/download/Pitstop-v0.2.0-Windows-x64.zip"><b>Windows</b><span>x64 · .zip</span></a>
-    <a class="dl" href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest/download/Pitstop-v0.2.0-Linux-x64.zip"><b>Linux</b><span>x64 · .zip</span></a>
+    <a class="dl" href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest/download/TokenOtter-v0.3.0-macOS-Apple-Silicon.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
+    <a class="dl" href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest/download/TokenOtter-v0.3.0-macOS-Intel.zip"><b>macOS</b><span>Intel · .zip</span></a>
+    <a class="dl" href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest/download/TokenOtter-v0.3.0-Windows-x64.zip"><b>Windows</b><span>x64 · .zip</span></a>
+    <a class="dl" href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest/download/TokenOtter-v0.3.0-Linux-x64.zip"><b>Linux</b><span>x64 · .zip</span></a>
   </div>
-  <p class="dlnote rise">Unzip and double-click the installer. It sets up Pitstop, links the MCP server to Claude Code and the Claude desktop app, and asks for a Max key. Prefer a terminal? <button class="linkish" id="icopy" type="button" data-cmd="curl -fsSL https://shadowizzherz.github.io/pitstop/install.sh | sh">Copy the one-line install</button></p>
+  <p class="dlnote rise">Unzip and double-click the installer. It sets up TokenOtter, links the MCP server to Claude Code and the Claude desktop app, and asks for a Max key. Prefer a terminal? <button class="linkish" id="icopy" type="button" data-cmd="curl -fsSL https://tokenotter.com/install.sh | sh">Copy the one-line install</button></p>
   <div class="stage" aria-hidden="true"></div>
-  <div class="term" data-ui aria-label="Terminal running Claude Code through Pitstop">
+  <div class="term" data-ui aria-label="Terminal running Claude Code through TokenOtter">
     <div class="bar"><span>~/code/checkout-service</span><span>zsh</span></div>
     <div class="ln" id="typed"></div>
     <div class="status"><span><b id="st-spent">$0.00</b> / $10</span><span><b id="st-steps">0/8</b> steps</span><span id="st-state">on track</span></div>
@@ -83,7 +83,7 @@
     </div>
     <div class="plot" data-ui>
       <div id="tv" class="tv"></div>
-      <div class="card" id="card" data-ui role="dialog" aria-label="Pitstop decision card">
+      <div class="card" id="card" data-ui role="dialog" aria-label="TokenOtter decision card">
         <h3><i></i>Run paused: won't fit</h3>
         <dl>
           <dt>Progress</dt><dd id="c-steps">5 of 8 steps</dd>
@@ -102,10 +102,10 @@
     </div>
     <div class="caption">
       <p id="cap">Your agents ship work. The gains add up.</p>
-      <p class="legend"><span class="k up"></span>AI gains <span class="k dn"></span>Without Pitstop <span class="k ps"></span>With Pitstop</p>
+      <p class="legend"><span class="k up"></span>AI gains <span class="k dn"></span>Without TokenOtter <span class="k ps"></span>With TokenOtter</p>
     </div>
   </div>
-  <noscript><p style="padding:24px">The chart needs JavaScript. In short: AI agents build real gains, until one overspends and the bill wipes them out. Pitstop pauses that run before the bill lands.</p></noscript>
+  <noscript><p style="padding:24px">The chart needs JavaScript. In short: AI agents build real gains, until one overspends and the bill wipes them out. TokenOtter pauses that run before the bill lands.</p></noscript>
 </section>
 
 <section class="strip" aria-labelledby="how-h">
@@ -161,7 +161,7 @@
   </div>
 </section>
 
-<section class="facts" aria-label="Pitstop in numbers">
+<section class="facts" aria-label="TokenOtter in numbers">
   <div class="rise"><b>45</b><span>models priced from the providers' own pricing pages</span></div>
   <div class="rise"><b>$0.000001</b><span>the smallest amount the meter counts</span></div>
   <div class="rise"><b>5</b><span>repeats of the same call, and the loop is stopped</span></div>
@@ -172,7 +172,7 @@
 <section class="section" id="security" aria-labelledby="sec-h">
   <div class="sec">
     <div class="l">
-      <h2 id="sec-h" class="rise">What Pitstop never keeps</h2>
+      <h2 id="sec-h" class="rise">What TokenOtter never keeps</h2>
       <p class="rise">It sits between your agent and the provider, so it sees every call. It keeps only what it needs to count money.</p>
       <ul class="rise">
         <li>Your API key passes through to the provider and is never written down.</li>
@@ -226,7 +226,7 @@
       <div class="cap"><b>Reads the plan</b><span>TodoWrite or report_progress.</span></div>
     </div>
     <div class="tile t62 grey rise">
-      <div data-ui class="viz v-wip" aria-hidden="true"><span class="big" id="v-wip">pitstop/wip/1124-2050</span></div>
+      <div data-ui class="viz v-wip" aria-hidden="true"><span class="big" id="v-wip">tokenotter/wip/1124-2050</span></div>
       <div class="cap"><b>Stop without losing work</b><span>Your working tree is committed to a WIP branch. Your own branch, index and files stay untouched.</span></div>
     </div>
     <div class="tile red t62 rise">
@@ -242,10 +242,10 @@
 
 <section class="mcp" id="mcp" aria-labelledby="mcp-h">
   <div class="l">
-    <h2 id="mcp-h" class="rise">Now your agent can talk to Pitstop.</h2>
-    <p class="rise">Pitstop is also an MCP server. Link it once, and Claude Code or any MCP client gets three tools. The agent tells Pitstop how far it has got, and can check its own spend before it starts something big.</p>
+    <h2 id="mcp-h" class="rise">Now your agent can talk to TokenOtter.</h2>
+    <p class="rise">TokenOtter is also an MCP server. Link it once, and Claude Code or any MCP client gets three tools. The agent tells TokenOtter how far it has got, and can check its own spend before it starts something big.</p>
     <div class="install mcpcmd rise" data-ui>
-      <div class="iline"><code id="mcpcmd">claude mcp add pitstop -- pitstop mcp</code><button class="copy" id="mcpcopy" type="button">Copy</button></div>
+      <div class="iline"><code id="mcpcmd">claude mcp add tokenotter -- tokenotter mcp</code><button class="copy" id="mcpcopy" type="button">Copy</button></div>
     </div>
     <p class="note rise">There is no tool to approve a pause or raise a budget. An agent never approves its own spending.</p>
   </div>
@@ -266,7 +266,7 @@
       <div class="res rise"><b>150/150</b><span>loops caught, and 0 of 150 healthy runs stopped by mistake</span></div>
       <div class="res rise"><b>98%</b><span>of runs finished inside the forecast range when context grows each call. 99% with flat costs, 83% when cost compounds.</span></div>
     </div>
-    <p class="caveat rise">The tests also caught a weak forecast: its first version hit the range on only 59% of runs, so we rebuilt it. These are simulated runs, not real provider traffic. One known gap: tokens a provider adds outside your request, such as web-search results, aren't reserved, so a call like that can pass a cap by its extra cost. Your own accuracy shows in <code>pitstop accuracy</code> after 5 finished runs.</p>
+    <p class="caveat rise">The tests also caught a weak forecast: its first version hit the range on only 59% of runs, so we rebuilt it. These are simulated runs, not real provider traffic. One known gap: tokens a provider adds outside your request, such as web-search results, aren't reserved, so a call like that can pass a cap by its extra cost. Your own accuracy shows in <code>tokenotter accuracy</code> after 5 finished runs.</p>
   </div>
 </section>
 
@@ -274,7 +274,7 @@
   <div class="calc">
     <div class="l">
       <h2 id="calc-h" class="rise">What one stuck loop costs</h2>
-      <p class="rise">Set it to your agent and see what a loop costs when nobody is watching, and what it costs when Pitstop stops it at the fifth repeat.</p>
+      <p class="rise">Set it to your agent and see what a loop costs when nobody is watching, and what it costs when TokenOtter stops it at the fifth repeat.</p>
       <form class="controls rise" id="calc" onsubmit="return false">
         <label>Model <select id="k-model">
           <option value="3,15">claude-sonnet-4-5 ($3 / $15)</option>
@@ -292,8 +292,8 @@
       </form>
     </div>
     <div class="r rise" aria-live="polite">
-      <div class="out bad"><b id="r-without">$0</b><span>without Pitstop, over <span id="r-calls">0 calls</span></span></div>
-      <div class="out good"><b id="r-with">$0</b><span>with Pitstop: 4 calls, then stopped at the fifth repeat</span></div>
+      <div class="out bad"><b id="r-without">$0</b><span>without TokenOtter, over <span id="r-calls">0 calls</span></span></div>
+      <div class="out good"><b id="r-with">$0</b><span>with TokenOtter: 4 calls, then stopped at the fifth repeat</span></div>
       <p class="assume">Prices per million input / output tokens, from the providers' pages on 24 Nov 2026. Assumes every call re-sends the full context at the normal input price and writes 1,000 output tokens. Prompt caching would lower both numbers.</p>
     </div>
   </div>
@@ -301,10 +301,10 @@
 
 <section class="section" id="compare" aria-labelledby="cmp-h">
   <div class="cmp">
-    <h2 id="cmp-h" class="rise">A cap stops. Pitstop asks.</h2>
+    <h2 id="cmp-h" class="rise">A cap stops. TokenOtter asks.</h2>
     <div class="tablewrap rise">
       <table>
-        <thead><tr><th scope="col"></th><th scope="col">Provider spend limit</th><th scope="col">A plain budget cap</th><th scope="col" class="us">Pitstop</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col">Provider spend limit</th><th scope="col">A plain budget cap</th><th scope="col" class="us">TokenOtter</th></tr></thead>
         <tbody>
           <tr><th scope="row">Limit per task</th><td>No, per workspace or month</td><td>Yes</td><td class="us">Yes, plus day and month</td></tr>
           <tr><th scope="row">Checks before the call is sent</th><td>No</td><td>Depends on the tool</td><td class="us">Yes, worst case reserved first</td></tr>
@@ -354,15 +354,15 @@
   <div class="faq">
     <h2 id="faq-h">Fair questions</h2>
     <div class="list">
-      <details name="faq" open><summary>Which agents does it work with?</summary><p>Anything that takes a base URL for Anthropic or OpenAI-style APIs: Claude Code with an API key, Codex CLI, Aider, Cline and your own SDK agents. Start them with pitstop run -- &lt;command&gt;.</p></details>
+      <details name="faq" open><summary>Which agents does it work with?</summary><p>Anything that takes a base URL for Anthropic or OpenAI-style APIs: Claude Code with an API key, Codex CLI, Aider, Cline and your own SDK agents. Start them with tokenotter run -- &lt;command&gt;.</p></details>
       <details name="faq"><summary>What is the difference between Free and Max?</summary><p>Free is the full product for one person: one run at a time, 30 days of history in reports, and per-run budgets. Max, at $4 (₹349) a month through Razorpay, removes those limits: parallel runs, daily and monthly caps, and full history.</p></details>
-      <details name="faq"><summary>What does the MCP server add?</summary><p>Run claude mcp add pitstop -- pitstop mcp once. Your agent can then report its progress and read its own spend. The proxy still does the metering and the pausing; the MCP tools make the forecast work for agents without a to-do list.</p></details>
+      <details name="faq"><summary>What does the MCP server add?</summary><p>Run claude mcp add tokenotter -- tokenotter mcp once. Your agent can then report its progress and read its own spend. The proxy still does the metering and the pausing; the MCP tools make the forecast work for agents without a to-do list.</p></details>
       <details name="faq"><summary>Does it see my code or keys?</summary><p>Keys pass through to the provider and are never written to disk. Prompts and code are never stored. The ledger keeps metadata only: tokens, cost, model, time and tool names.</p></details>
-      <details name="faq"><summary>What if nobody answers the card?</summary><p>After 9 minutes the run stops and your work is saved to a WIP branch. Pitstop never continues on its own.</p></details>
+      <details name="faq"><summary>What if nobody answers the card?</summary><p>After 9 minutes the run stops and your work is saved to a WIP branch. TokenOtter never continues on its own.</p></details>
       <details name="faq"><summary>How good is the forecast?</summary><p>It fits a trend line to the cost of each call so far, since context grows as a task goes on, and projects the calls still to come. It is labelled low confidence until 3 steps are done. In simulated runs the final cost landed inside its range 98% of the time, and every forecast on your own runs is scored against what really happened.</p></details>
       <details name="faq"><summary>Is it for ChatGPT or Claude.ai plans?</summary><p>No. Flat monthly plans have no per-call bill to protect, and a local proxy can't sit inside those apps. The same goes for Claude Code on a Pro or Max subscription.</p></details>
-      <details name="faq"><summary>What happens if the proxy crashes?</summary><p>Agent calls fail rather than slip past your budget. Restart it with pitstop serve and carry on with pitstop resume.</p></details>
-      <details name="faq"><summary>What does an unknown model cost?</summary><p>Pitstop blocks the call with a clear message until the model is in the price table. A wrong price would be a bug in the one thing you trust it for.</p></details>
+      <details name="faq"><summary>What happens if the proxy crashes?</summary><p>Agent calls fail rather than slip past your budget. Restart it with tokenotter serve and carry on with tokenotter resume.</p></details>
+      <details name="faq"><summary>What does an unknown model cost?</summary><p>TokenOtter blocks the call with a clear message until the model is in the price table. A wrong price would be a bug in the one thing you trust it for.</p></details>
     </div>
   </div>
 </section>
@@ -372,7 +372,7 @@
     <h2 id="cta-h">Set your first budget.</h2>
     <p>Pick an agent and a budget. Copy the two commands, and your next run pauses before it costs more than you agreed to.</p>
   </div>
-  <form class="dialog rise" data-ui id="setup" aria-label="Set up Pitstop">
+  <form class="dialog rise" data-ui id="setup" aria-label="Set up TokenOtter">
     <h3>New run budget</h3>
     <label for="f-budget">Budget per run, in dollars</label>
     <input id="f-budget" type="number" min="1" max="500" step="1" value="5" inputmode="decimal">
@@ -391,20 +391,20 @@
 </main>
 
 <footer class="foot">
-  <div class="mark" aria-label="pitstop">
-    <span style="height:100%">p</span><span style="height:72%">i</span><span style="height:88%">t</span><span style="height:64%">s</span><span style="height:94%">t</span><span style="height:76%">o</span><span style="height:100%">p</span>
+  <div class="mark" aria-label="tokenotter">
+    <span style="height:100%">t</span><span style="height:72%">o</span><span style="height:88%">k</span><span style="height:64%">e</span><span style="height:94%">n</span><span style="height:76%">o</span><span style="height:100%">t</span><span style="height:70%">t</span><span style="height:90%">e</span><span style="height:82%">r</span>
   </div>
   <div class="links">
     <div><b>Product</b><a href="#chart">How it pauses</a><a href="#features">Features</a><a href="#loop-cost">Loop cost</a><a href="#pricing">Pricing</a></div>
-    <div><b>Get it</b><a href="https://github.com/ShadowIzzHerZ/pitstop/releases/latest">Download</a><a href="install.sh">install.sh</a><a href="llms.txt">llms.txt</a></div>
+    <div><b>Get it</b><a href="https://github.com/ShadowIzzHerZ/tokenotter/releases/latest">Download</a><a href="install.sh">install.sh</a><a href="llms.txt">llms.txt</a></div>
     <div><b>Account</b><a href="login.html">Sign in</a><a href="#pricing">Get Max</a></div>
     <div class="contact"><b>Runs on your machine</b><span>Listens on 127.0.0.1:4546.</span><span>Chart drawn with <a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts</a> (Apache-2.0).</span></div>
   </div>
-  <div class="last"><span>Pitstop is a working name. Not affiliated with any model provider.</span><a class="btn small light" href="#top">Back to top</a></div>
+  <div class="last"><span>TokenOtter is not affiliated with any model provider.</span><a class="btn small light" href="#top">Back to top</a></div>
 </footer>
 
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous"></script>
 <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
-<script src="app.js?v=12"></script>
+<script src="tokenotter.js?v=13"></script>
 </body>
 </html>

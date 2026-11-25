@@ -1,0 +1,28 @@
+{
+  "framework": null,
+  "outputDirectory": "site",
+  "headers": [
+    {
+      "source": "/(login|login.html)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tokenotter.com"
+        }
+      ],
+      "destination": "https://www.tokenotter.com/:path",
+      "permanent": true
+    }
+  ]
+}
