@@ -22,3 +22,10 @@
 ## Privacy
 
 API keys pass through and are never stored. Prompts and code are never stored. The local ledger keeps model, tokens, cost, time and tool names only.
+
+## Policies
+
+- Terms: https://www.tokenotter.com/terms.html
+- Privacy: https://www.tokenotter.com/privacy.html
+- Refunds and cancellation (7-day refund, cancel any time): https://www.tokenotter.com/refund.html
+- Contact: https://www.tokenotter.com/contact.html
