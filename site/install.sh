@@ -2,16 +2,15 @@
 # TokenOtter installer: downloads the binary for this machine from the latest release,
 # checks its SHA-256, and installs it to ~/.local/bin (or $TOKENOTTER_BIN_DIR).
 set -eu
-REPO="ShadowIzzHerZ/tokenotter"
 BIN_DIR="${TOKENOTTER_BIN_DIR:-$HOME/.local/bin}"
 
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
-case "$os" in darwin|linux) ;; *) echo "tokenotter: unsupported OS $os (Windows: download tokenotter_windows_amd64.exe from https://github.com/$REPO/releases)" >&2; exit 1 ;; esac
+case "$os" in darwin|linux) ;; *) echo "tokenotter: unsupported OS $os (Windows: download tokenotter_windows_amd64.exe from https://www.tokenotter.com/download/tokenotter_windows_amd64.exe)" >&2; exit 1 ;; esac
 arch=$(uname -m)
 case "$arch" in x86_64|amd64) arch=amd64 ;; arm64|aarch64) arch=arm64 ;; *) echo "tokenotter: unsupported CPU $arch" >&2; exit 1 ;; esac
 
 name="tokenotter_${os}_${arch}"
-base="https://github.com/$REPO/releases/latest/download"
+base="https://www.tokenotter.com/download"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 

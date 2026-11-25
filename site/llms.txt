@@ -4,9 +4,9 @@
 
 ## Install
 
-- Download the .zip for your system from https://github.com/ShadowIzzHerZ/tokenotter/releases/latest, unzip, and run the installer (it links the MCP server to Claude Code and the Claude desktop app)
+- Download the .zip for your system from https://www.tokenotter.com/#download, unzip, and run the installer (it links the MCP server to Claude Code and the Claude desktop app)
 - Or macOS / Linux: `curl -fsSL https://tokenotter.com/install.sh | sh`
-- Windows and all binaries: https://github.com/ShadowIzzHerZ/tokenotter/releases/latest
+- Windows and all binaries: https://www.tokenotter.com/#download
 - Then `tokenotter init --budget 5`, `tokenotter serve`, `tokenotter run -- claude`
 - MCP server: `claude mcp add tokenotter -- ~/.local/bin/tokenotter mcp` (tools: report_progress, run_status, list_runs)
 
