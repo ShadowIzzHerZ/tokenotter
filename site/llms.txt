@@ -29,3 +29,4 @@ API keys pass through and are never stored. Prompts and code are never stored. T
 - Privacy: https://www.tokenotter.com/privacy.html
 - Refunds and cancellation (7-day refund, cancel any time): https://www.tokenotter.com/refund.html
 - Contact: https://www.tokenotter.com/contact.html
+- Manage or cancel a subscription (needs the license key): https://www.tokenotter.com/account.html

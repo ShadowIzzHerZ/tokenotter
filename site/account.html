@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Manage your subscription — TokenOtter</title>
+<meta name="description" content="Look up your TokenOtter Max subscription with your license key, and cancel it yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body class="legal-page">
+<header class="nav">
+  <a class="wordmark" href="/" aria-label="TokenOtter home"><i></i>tokenotter</a>
+  <nav aria-label="Main"><ul>
+    <li><a href="/#pricing">Pricing</a></li>
+    <li><a class="btn small" href="/">Home</a></li>
+  </ul></nav>
+</header>
+<main class="legal">
+  <h1>Manage your subscription</h1>
+  <p class="lede">Look up your Max subscription with your license key, and cancel it yourself.</p>
+
+  <form id="lookup" class="acctform" novalidate>
+    <label for="key">License key</label>
+    <input id="key" name="key" type="text" autocomplete="off" spellcheck="false" placeholder="TOKENOTTER1.…" required>
+    <p class="hint" id="saved" hidden>Using the key saved in this browser from your purchase.</p>
+    <button class="btn" type="submit" id="go">Look up subscription</button>
+  </form>
+
+  <div id="result" class="acct" role="status" aria-live="polite" hidden></div>
+
+  <p class="hint">Lost your key? <a href="contact.html">Email us</a> from the address you paid with. See also the <a href="refund.html">refund policy</a>.</p>
+</main>
+<footer class="legalfoot">
+  <nav aria-label="Legal">
+    <a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a><a href="account.html">Manage</a>
+  </nav>
+  <span>TokenOtter, run by Soham Ghosh and Prakhar Saraswat. Not affiliated with any model provider.</span>
+</footer>
+<script src="account.js?v=2"></script>
+</body>
+</html>

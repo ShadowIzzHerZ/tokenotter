@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 <style>
   .auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
   .side { background: var(--field-1); color: #fff; padding: 28px var(--m) 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
@@ -78,17 +78,22 @@
           <input id="pw" type="password" autocomplete="current-password" required>
         </div>
         <button class="btn" type="submit" id="go">Sign in</button>
+        <button class="btn gh" type="button" id="mk">Create account</button>
         <button class="btn gh" type="button" id="gh">Continue with GitHub</button>
         <div class="msg" id="msg" role="status"></div>
       </form>
       <p class="back"><a href="index.html">Back to TokenOtter</a></p>
-      <p class="back fine"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a></p>
+      <p class="back fine"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="contact.html">Contact</a> · <a href="account.html">Manage subscription</a></p>
     </div>
   </section>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
+  const cfg = window.TOKENOTTER || {};
+  const sb = cfg.supabaseUrl && window.supabase ? window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey) : null;
   const msg = $('msg');
   const say = (html) => { msg.innerHTML = html; msg.classList.add('show'); };
   const local = 'Run it locally now, no account: <code>tokenotter init</code> then <code>tokenotter run -- claude</code>.';
@@ -96,26 +101,41 @@
     $('t-in').setAttribute('aria-selected', !up); $('t-up').setAttribute('aria-selected', up);
     $('f-h').textContent = up ? 'Join the Max list' : 'Sign in to Max';
     $('f-sub').textContent = up ? 'We will write once when Max opens.' : 'For Max subscribers.';
-    $('pw-wrap').hidden = up; $('pw').required = !up;
+    $('pw-wrap').hidden = up; $('mk').hidden = up; $('pw').required = !up;
     $('go').textContent = up ? 'Email me when it opens' : 'Sign in';
     msg.classList.remove('show');
   }
   $('t-in').onclick = () => mode(false);
   $('t-up').onclick = () => mode(true);
   if (location.hash === '#signup') mode(true);
-  // No backend yet: nothing typed here is sent or stored.
-  $('f').addEventListener('submit', (e) => {
+  $('f').addEventListener('submit', async (e) => {
     e.preventDefault();
     const email = $('email');
     if (!email.checkValidity()) { email.focus(); say('Enter a valid email address.'); return; }
     if ($('t-up').getAttribute('aria-selected') === 'true') {
       location.href = 'mailto:prakharsaraswat258@gmail.com?cc=ssohamranjan@gmail.com&subject=' + encodeURIComponent('TokenOtter Max waitlist') + '&body=' + encodeURIComponent('Please add ' + email.value + ' to the Max list.');
       say('Your mail app should open with the request ready to send. ' + local);
+    } else if (!sb) {
+      say('Sign-in is not switched on yet. ' + local);
     } else {
-      say('Max is not on sale yet, so there are no accounts to sign in to. ' + local);
+      const { error } = await sb.auth.signInWithPassword({ email: email.value, password: $('pw').value });
+      if (error) say('Could not sign in: ' + error.message); else location.href = 'dashboard.html';
     }
   });
-  $('gh').onclick = () => say('GitHub sign-in arrives with Max. ' + local);
+  $('mk').onclick = async () => {
+    const email = $('email');
+    if (!sb) return say('Accounts are not switched on yet. ' + local);
+    if (!email.checkValidity() || $('pw').value.length < 8) { email.focus(); return say('Enter a valid email and a password of at least 8 characters.'); }
+    const { data, error } = await sb.auth.signUp({ email: email.value, password: $('pw').value });
+    if (error) return say('Could not create the account: ' + error.message);
+    if (data.session) location.href = 'dashboard.html'; else say('Check your email to confirm the account, then sign in.');
+  };
+  $('gh').onclick = async () => {
+    if (!sb) return say('GitHub sign-in is not switched on yet. ' + local);
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'github', options: { redirectTo: location.origin + '/dashboard.html' } });
+    if (error) say('GitHub sign-in failed: ' + error.message);
+  };
+  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) location.href = 'dashboard.html'; });
 })();
 </script>
 </body>

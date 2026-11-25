@@ -12,9 +12,11 @@ function signingKey() {
   return crypto.createPrivateKey({ key: Buffer.concat([PKCS8_ED25519, seed]), format: 'der', type: 'pkcs8' });
 }
 
-export function issueLicense(subscriptionId) {
+// expiresAt (epoch seconds, optional) caps the key's life: a renewed key never outlasts what was paid for.
+export function issueLicense(subscriptionId, expiresAt) {
   const now = Math.floor(Date.now() / 1000);
-  const payload = Buffer.from(JSON.stringify({ plan: 'max', sub: subscriptionId, iat: now, exp: now + DAYS * 86400 })).toString('base64url');
+  const exp = Math.min(now + DAYS * 86400, expiresAt || Infinity);
+  const payload = Buffer.from(JSON.stringify({ plan: 'max', sub: subscriptionId, iat: now, exp })).toString('base64url');
   const sig = crypto.sign(null, Buffer.from(payload), signingKey()).toString('base64url');
   return 'TOKENOTTER1.' + payload + '.' + sig;
 }

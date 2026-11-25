@@ -3,7 +3,7 @@
   "outputDirectory": "site",
   "headers": [
     {
-      "source": "/(login|login.html)",
+      "source": "/(login|login.html|account|account.html)",
       "headers": [
         {
           "key": "X-Robots-Tag",

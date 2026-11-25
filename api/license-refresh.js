@@ -13,7 +13,11 @@ export default async function handler(req, res) {
     if (!c || c.plan !== 'max' || !c.sub) return res.status(400).json({ error: 'Not a valid TokenOtter license key' });
     const sub = await razorpayGet('/subscriptions/' + encodeURIComponent(c.sub));
     if (!LIVE.has(sub.status)) return res.status(402).json({ error: 'Subscription is ' + sub.status + '; renew it to keep Max' });
-    res.status(200).json({ license: issueLicense(c.sub) });
+    // A renewed key lasts until the paid-through date plus 7 days of grace for the next charge to land.
+    const paidThrough = Math.max(sub.current_end || 0, sub.charge_at || 0);
+    const exp = paidThrough ? paidThrough + 7 * 86400 : undefined;
+    if (exp && exp < Date.now() / 1000) return res.status(402).json({ error: 'Subscription is past its paid period; renew it to keep Max' });
+    res.status(200).json({ license: issueLicense(c.sub, exp) });
   } catch (e) {
     res.status(e.status || 500).json({ error: e.message });
   }

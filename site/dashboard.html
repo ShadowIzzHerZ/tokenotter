@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — TokenOtter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=14">
+<style>
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 28px var(--m) 80px; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; gap: 16px; }
+  .top button, .keys button { font: 600 15px var(--text); padding: 10px 16px; border: 0; background: var(--surface); cursor: pointer; }
+  .top button:hover, .keys button:hover { background: var(--surface-2); }
+  h1 { font-size: clamp(36px, 4vw, 56px); margin-bottom: 24px; }
+  h2 { font-size: 24px; margin: 48px 0 14px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .tile { background: var(--surface); padding: 20px; }
+  .tile b { display: block; font: 700 clamp(28px, 3vw, 40px) var(--display, var(--text)); }
+  .tile span { color: var(--muted); font-size: 15px; }
+  .tile.save b { color: var(--accent); }
+  table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  th, td { text-align: right; padding: 12px 10px; border-bottom: 2px solid var(--surface); }
+  th:first-child, td:first-child { text-align: left; overflow-wrap: anywhere; }
+  th { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .bar { height: 6px; background: var(--ink); margin-top: 6px; min-width: 1px; }
+  .days { display: flex; align-items: flex-end; gap: 3px; height: 120px; }
+  .days i { flex: 1; background: var(--ink); min-height: 1px; }
+  .note { color: var(--muted); font-size: 15px; max-width: 62ch; }
+  .keys code { display: block; padding: 14px; background: var(--surface); margin: 12px 0; overflow-wrap: anywhere; font: 600 15px monospace; }
+  .keys li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 2px solid var(--surface); list-style: none; gap: 12px; }
+  .keys ul { padding: 0; margin: 12px 0; }
+  .scroll { overflow-x: auto; }
+  .err { padding: 16px; background: var(--surface); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="wordmark" href="index.html"><i></i>tokenotter</a><div><span id="who" class="note"></span> <button id="out" type="button">Sign out</button></div></div>
+  <h1>Your usage</h1>
+  <div id="err" class="err" hidden></div>
+  <div class="tiles" id="tiles"></div>
+
+  <h2>Last 30 days</h2>
+  <div class="days" id="days" role="img" aria-label="Daily spend, last 30 days"></div>
+
+  <h2>Projects by cost</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Project</th><th>Spent</th><th>Tokens</th><th>Saved</th><th>Could have saved</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note" id="empty" hidden>No usage uploaded yet. Create an API key below and point TokenOtter at it.</p>
+
+  <h2>Upload keys</h2>
+  <div class="keys">
+    <p class="note">A key lets TokenOtter on your computer upload usage records to this dashboard: project, model, token counts, cost and savings. No prompts or code. Delete a key to stop uploads.</p>
+    <div id="fresh" hidden><p class="note">Copy this now. It is not shown again.</p><code id="freshkey"></code></div>
+    <ul id="keylist"></ul>
+    <button id="mk" type="button">Create a key</button>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+  const $ = (id) => document.getElementById(id);
+  const cfg = window.TOKENOTTER || {};
+  const fail = (m) => { $('err').hidden = false; $('err').textContent = m; };
+  if (!cfg.supabaseUrl || !window.supabase) return fail('The dashboard is not switched on yet.');
+  const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey);
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { location.href = 'login.html'; return; }
+  $('who').textContent = session.user.email;
+  $('out').onclick = async () => { await sb.auth.signOut(); location.href = 'login.html'; };
+
+  const usd = (n) => '$' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const int = (n) => Number(n || 0).toLocaleString();
+  const cell = (tr, text, node) => { const td = tr.insertCell(); if (node) td.append(node); td.append(text); return td; };
+
+  async function load() {
+    const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const [p, d] = await Promise.all([
+      sb.from('project_totals').select('*').order('cost_usd', { ascending: false }),
+      sb.from('daily_totals').select('day,cost_usd').gte('day', since).order('day'),
+    ]);
+    if (p.error || d.error) return fail('Could not load usage: ' + (p.error || d.error).message);
+    const sum = (k) => p.data.reduce((a, r) => a + Number(r[k]), 0);
+    const tiles = [['Spent', usd(sum('cost_usd'))], ['Tokens', int(sum('input_tokens') + sum('output_tokens'))], ['Saved', usd(sum('saved_usd')), 'save'], ['Could have saved', usd(sum('could_save_usd')), 'save']];
+    $('tiles').replaceChildren(...tiles.map(([l, v, c]) => { const t = document.createElement('div'); t.className = 'tile ' + (c || ''); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = l; t.append(b, s); return t; }));
+
+    const byDay = new Map(d.data.map((r) => [r.day, Number(r.cost_usd)]));
+    const max = Math.max(1e-9, ...byDay.values());
+    $('days').replaceChildren(...Array.from({ length: 30 }, (_, i) => {
+      const day = new Date(Date.now() - (29 - i) * 864e5).toISOString().slice(0, 10), v = byDay.get(day) || 0;
+      const el = document.createElement('i'); el.style.height = Math.max(1, (v / max) * 100) + '%'; el.title = day + ': ' + usd(v); return el;
+    }));
+
+    $('empty').hidden = p.data.length > 0;
+    const top = Math.max(1e-9, ...p.data.map((r) => Number(r.cost_usd)));
+    $('rows').replaceChildren(...p.data.map((r) => {
+      const tr = document.createElement('tr'), bar = document.createElement('div');
+      bar.className = 'bar'; bar.style.width = (Number(r.cost_usd) / top) * 100 + '%';
+      const first = cell(tr, r.project); first.append(bar);
+      cell(tr, usd(r.cost_usd)); cell(tr, int(Number(r.input_tokens) + Number(r.output_tokens))); cell(tr, usd(r.saved_usd)); cell(tr, usd(r.could_save_usd));
+      return tr;
+    }));
+  }
+
+  async function keys() {
+    const { data, error } = await sb.from('api_keys').select('id,name,created_at').order('created_at');
+    if (error) return fail('Could not load keys: ' + error.message);
+    $('keylist').replaceChildren(...data.map((k) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      li.append(k.name + ' · created ' + k.created_at.slice(0, 10)); b.textContent = 'Delete'; b.type = 'button';
+      b.onclick = async () => { const r = await sb.from('api_keys').delete().eq('id', k.id); if (r.error) fail(r.error.message); else keys(); };
+      li.append(b); return li;
+    }));
+  }
+  $('mk').onclick = async () => {
+    const raw = crypto.getRandomValues(new Uint8Array(32));
+    const b64u = (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const key = 'to_' + b64u(raw);
+    const hash = b64u(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key)))); // same hash /api/ingest computes
+    const { error } = await sb.from('api_keys').insert({ key_hash: hash });
+    if (error) return fail('Could not create the key: ' + error.message);
+    $('freshkey').textContent = key; $('fresh').hidden = false; keys();
+  };
+  load(); keys();
+})();
+</script>
+</body>
+</html>
