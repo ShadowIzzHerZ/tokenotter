@@ -48,3 +48,9 @@ create view public.daily_totals with (security_invoker = true) as
   from public.usage_events group by user_id, (ts at time zone 'utc')::date;
 
 revoke all on public.api_keys, public.usage_events, public.project_totals, public.daily_totals from anon;
+
+-- New Supabase projects do not grant table privileges automatically.
+grant select on public.api_keys, public.usage_events to service_role;
+grant insert on public.usage_events to service_role;
+grant select, insert, delete on public.api_keys to authenticated;
+grant select on public.usage_events, public.project_totals, public.daily_totals to authenticated;
