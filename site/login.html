@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <style>
   .auth { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
   .side { background: var(--field-1); color: #fff; padding: 28px var(--m) 40px; display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
@@ -57,8 +57,8 @@
       <rect class="stop" x="716" y="40" width="10" height="320"/>
     </svg>
     <div>
-      <h1>The team view is coming.</h1>
-      <p>Shared runs, per-person budgets and approvals for leads. Your local Pitstop needs no account at all.</p>
+      <h1>Max is coming.</h1>
+      <p>Parallel runs, daily and monthly caps and full history, for $4 a month. Free needs no account at all.</p>
     </div>
   </section>
 
@@ -69,8 +69,8 @@
         <button role="tab" id="t-up" aria-selected="false" aria-controls="f">Join the list</button>
       </div>
       <form id="f" role="tabpanel" novalidate>
-        <h2 id="f-h">Sign in to Team</h2>
-        <p class="sub" id="f-sub">For teams on the hosted plan.</p>
+        <h2 id="f-h">Sign in to Max</h2>
+        <p class="sub" id="f-sub">For Max subscribers.</p>
         <label for="email">Work email</label>
         <input id="email" type="email" autocomplete="email" required placeholder="you@company.com">
         <div id="pw-wrap">
@@ -93,8 +93,8 @@
   const local = 'Run it locally now, no account: <code>pitstop init</code> then <code>pitstop run -- claude</code>.';
   function mode(up) {
     $('t-in').setAttribute('aria-selected', !up); $('t-up').setAttribute('aria-selected', up);
-    $('f-h').textContent = up ? 'Join the Team list' : 'Sign in to Team';
-    $('f-sub').textContent = up ? 'We will write once when the hosted plan opens.' : 'For teams on the hosted plan.';
+    $('f-h').textContent = up ? 'Join the Max list' : 'Sign in to Max';
+    $('f-sub').textContent = up ? 'We will write once when Max opens.' : 'For Max subscribers.';
     $('pw-wrap').hidden = up; $('pw').required = !up;
     $('go').textContent = up ? 'Email me when it opens' : 'Sign in';
     msg.classList.remove('show');
@@ -108,13 +108,13 @@
     const email = $('email');
     if (!email.checkValidity()) { email.focus(); say('Enter a valid email address.'); return; }
     if ($('t-up').getAttribute('aria-selected') === 'true') {
-      location.href = 'mailto:?subject=' + encodeURIComponent('Pitstop Team plan waitlist') + '&body=' + encodeURIComponent('Please add ' + email.value + ' to the Team plan list.');
+      location.href = 'mailto:prakharsaraswat258@gmail.com?cc=ssohamranjan@gmail.com&subject=' + encodeURIComponent('Pitstop Max waitlist') + '&body=' + encodeURIComponent('Please add ' + email.value + ' to the Max list.');
       say('Your mail app should open with the request ready to send. ' + local);
     } else {
-      say('The hosted Team plan is not open yet, so there are no accounts to sign in to. ' + local);
+      say('Max is not on sale yet, so there are no accounts to sign in to. ' + local);
     }
   });
-  $('gh').onclick = () => say('GitHub sign-in arrives with the hosted Team plan. ' + local);
+  $('gh').onclick = () => say('GitHub sign-in arrives with Max. ' + local);
 })();
 </script>
 </body>

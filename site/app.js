@@ -215,7 +215,7 @@
   addEventListener('load', queueReveal);
   reveal();
 
-  /* ---------- hero install tabs, copy, GitHub stars ---------- */
+  /* ---------- hero install tabs and copy ---------- */
   const icmd = $('icmd');
   document.querySelectorAll('.itabs button').forEach((b) => b.addEventListener('click', () => {
     document.querySelectorAll('.itabs button').forEach((x) => x.setAttribute('aria-selected', x === b));
