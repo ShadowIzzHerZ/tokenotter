@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sign in or register — TokenOtter</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,6 +82,7 @@
           <input id="pw2" type="password" autocomplete="new-password" minlength="8">
         </div>
         <button class="btn" type="submit" id="go">Sign in</button>
+        <button class="btn gh" type="button" id="google">Continue with Google</button>
         <div class="msg" id="msg" role="status"></div>
       </form>
       <p class="back"><a href="index.html">Back to TokenOtter</a></p>
@@ -97,7 +100,10 @@
   const msg = $('msg');
   const say = (t) => { msg.textContent = t; msg.classList.add('show'); };
   let up = false;
-  const plan = new URLSearchParams(location.search).get('plan') === 'max' ? 'max' : 'free';
+  const qs = new URLSearchParams(location.search);
+  // Google returns to /login without a query string (it must match the allow-list exactly), so remember the plan.
+  if (qs.get('plan')) sessionStorage.setItem('to-plan', qs.get('plan'));
+  const plan = (qs.get('plan') || sessionStorage.getItem('to-plan')) === 'max' ? 'max' : 'free';
   const next = 'download.html' + (plan === 'max' ? '?plan=max' : '');
   function mode(u) {
     up = u;
@@ -133,7 +139,16 @@
       }
     } finally { $('go').disabled = false; }
   });
-  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) location.href = next; });
+  $('google').onclick = async () => {
+    if (!sb) return say('Accounts are not switched on yet.');
+    $('google').disabled = true;
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+    if (error) { $('google').disabled = false; say('Could not start Google sign-in: ' + error.message); }
+  };
+  const back = new URLSearchParams(location.hash.slice(1));
+  const oauthErr = qs.get('error_description') || back.get('error_description');
+  if (oauthErr) say(/denied|cancel/i.test(oauthErr) ? 'Google sign-in was cancelled. Try again when ready.' : 'Google sign-in failed: ' + oauthErr);
+  if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) { sessionStorage.removeItem('to-plan'); location.href = next; } });
 })();
 </script>
 </body>
