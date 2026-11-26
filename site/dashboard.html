@@ -47,10 +47,10 @@
 
   <h2>Projects by cost</h2>
   <div class="scroll"><table>
-    <thead><tr><th>Project</th><th>Spent</th><th>Tokens</th><th>Saved</th><th>Could have saved</th></tr></thead>
+    <thead><tr><th>Project</th><th>Spent</th><th>Tokens</th><th>Saved</th></tr></thead>
     <tbody id="rows"></tbody>
   </table></div>
-  <p class="note" id="empty" hidden>No usage uploaded yet. Create an API key below and point TokenOtter at it.</p>
+  <p class="note" id="empty" hidden>No usage uploaded yet. Create a key below, then run <code>tokenotter dashboard connect KEY</code> on your computer.</p>
 
   <h2>Upload keys</h2>
   <div class="keys">
@@ -72,7 +72,7 @@
   const { data: { session } } = await sb.auth.getSession();
   if (!session) { location.href = 'login.html'; return; }
   $('who').textContent = session.user.email;
-  $('out').onclick = async () => { await sb.auth.signOut(); location.href = 'login.html'; };
+  $('out').onclick = async () => { await sb.auth.signOut(); try { localStorage.removeItem('tokenotter-license'); } catch {} location.href = 'login.html'; };
 
   const usd = (n) => '$' + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const int = (n) => Number(n || 0).toLocaleString();
@@ -86,7 +86,7 @@
     ]);
     if (p.error || d.error) return fail('Could not load usage: ' + (p.error || d.error).message);
     const sum = (k) => p.data.reduce((a, r) => a + Number(r[k]), 0);
-    const tiles = [['Spent', usd(sum('cost_usd'))], ['Tokens', int(sum('input_tokens') + sum('output_tokens'))], ['Saved', usd(sum('saved_usd')), 'save'], ['Could have saved', usd(sum('could_save_usd')), 'save']];
+    const tiles = [['Spent', usd(sum('cost_usd'))], ['Tokens', int(sum('input_tokens') + sum('output_tokens'))], ['Saved', usd(sum('saved_usd')), 'save'], ...(sum('could_save_usd') > 0 ? [['Could have saved', usd(sum('could_save_usd')), 'save']] : [])];
     $('tiles').replaceChildren(...tiles.map(([l, v, c]) => { const t = document.createElement('div'); t.className = 'tile ' + (c || ''); const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = l; t.append(b, s); return t; }));
 
     const byDay = new Map(d.data.map((r) => [r.day, Number(r.cost_usd)]));
@@ -102,7 +102,7 @@
       const tr = document.createElement('tr'), bar = document.createElement('div');
       bar.className = 'bar'; bar.style.width = (Number(r.cost_usd) / top) * 100 + '%';
       const first = cell(tr, r.project); first.append(bar);
-      cell(tr, usd(r.cost_usd)); cell(tr, int(Number(r.input_tokens) + Number(r.output_tokens))); cell(tr, usd(r.saved_usd)); cell(tr, usd(r.could_save_usd));
+      cell(tr, usd(r.cost_usd)); cell(tr, int(Number(r.input_tokens) + Number(r.output_tokens))); cell(tr, usd(r.saved_usd));
       return tr;
     }));
   }

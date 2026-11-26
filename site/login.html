@@ -80,6 +80,7 @@
           <input id="pw2" type="password" autocomplete="new-password" minlength="8">
         </div>
         <button class="btn" type="submit" id="go">Sign in</button>
+        <button class="btn gh" type="button" id="gg">Continue with Google</button>
         <div class="msg" id="msg" role="status"></div>
       </form>
       <p class="back"><a href="index.html">Back to TokenOtter</a></p>
@@ -133,6 +134,12 @@
       }
     } finally { $('go').disabled = false; }
   });
+  // Google returns to this page, which then forwards a signed-in visitor to `next` (keeps ?plan=max).
+  $('gg').onclick = async () => {
+    if (!sb) return say('Accounts are not switched on yet.');
+    const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/login' + location.search } });
+    if (error) say('Google sign-in failed: ' + error.message);
+  };
   if (sb) sb.auth.getSession().then(({ data }) => { if (data.session) location.href = next; });
 })();
 </script>
