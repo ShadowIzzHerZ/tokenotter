@@ -5,6 +5,8 @@
 <meta name="tokenotter-api" content="">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TokenOtter — know what finishing will cost</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="description" content="Spend firewall for AI coding agents. Pauses a run before it overspends, shows how far along it is and what finishing will likely cost.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,6 +352,8 @@
       <details name="faq"><summary>What if nobody answers the card?</summary><p>After 9 minutes the run stops and your work is saved to a WIP branch. TokenOtter never continues on its own.</p></details>
       <details name="faq"><summary>How good is the forecast?</summary><p>It fits a trend line to the cost of each call so far, since context grows as a task goes on, and projects the calls still to come. It is labelled low confidence until 3 steps are done. In simulated runs the final cost landed inside its range 98% of the time, and every forecast on your own runs is scored against what really happened.</p></details>
       <details name="faq"><summary>Is it for ChatGPT or Claude.ai plans?</summary><p>No. Flat monthly plans have no per-call bill to protect, and a local proxy can't sit inside those apps. The same goes for Claude Code on a Pro or Max subscription.</p></details>
+      <details name="faq"><summary>What is TokenOtter, and what does it not do?</summary><p>TokenOtter is a spend limit for AI coding agents. It meters the API calls your agent makes, forecasts what finishing will cost, and pauses the run before it goes over your budget. It does not generate images, video or any other content, and it does not create or edit pictures of people.</p></details>
+      <details name="faq"><summary>Why sign in with Google, and what do you get?</summary><p>An account is optional and only needed for the online usage dashboard and a Max plan. Sign in with Google is used only to create your account and sign you in. We receive your name, email address and profile picture, and nothing else from your Google account. We don't sell it or use it for ads or AI training. Details are in the <a href="privacy.html">privacy policy</a>.</p></details>
       <details name="faq"><summary>What happens if the proxy crashes?</summary><p>Agent calls fail rather than slip past your budget. Restart it with tokenotter serve and carry on with tokenotter resume.</p></details>
       <details name="faq"><summary>What does an unknown model cost?</summary><p>TokenOtter blocks the call with a clear message until the model is in the price table. A wrong price would be a bug in the one thing you trust it for.</p></details>
     </div>
@@ -390,7 +394,7 @@
     <div><b>Legal</b><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a><a href="contact.html">Contact</a></div>
     <div class="contact"><b>Runs on your machine</b><span>Listens on 127.0.0.1:4546.</span><span>Chart drawn with <a href="https://www.tradingview.com/lightweight-charts/">TradingView Lightweight Charts</a> (Apache-2.0).</span></div>
   </div>
-  <div class="last"><span>TokenOtter is not affiliated with any model provider.</span><a class="btn small light" href="#top">Back to top</a></div>
+  <div class="last"><span>TokenOtter is a spend limit for AI coding agents. Not affiliated with any model provider. <a href="privacy.html">Privacy policy</a> · <a href="terms.html">Terms</a></span><a class="btn small light" href="#top">Back to top</a></div>
 </footer>
 
 <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous"></script>

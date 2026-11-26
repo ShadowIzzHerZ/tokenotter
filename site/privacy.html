@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy — TokenOtter</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
 <meta name="description" content="What TokenOtter and this website collect, and who else sees it.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,6 +34,18 @@
 <li>It sends nothing to us about how you use it. Two things do contact tokenotter.com: a daily check for an updated price list (<code>prices.json</code>), and, if you have Max, a renewal of your license key. The renewal sends your license key, which contains your plan and Razorpay subscription ID, and nothing else.</li>
 </ul>
 
+<h2>Signing in with Google</h2>
+<p>You can create a TokenOtter account and sign in with your Google account. This is the only way TokenOtter uses Google APIs.</p>
+<ul>
+<li><b>What we receive from Google:</b> your name, email address, profile picture URL and Google account ID. We ask only for the basic <code>openid</code>, <code>email</code> and <code>profile</code> permissions. We never get your Google password, and we can't see your Gmail, Drive, Calendar, contacts or any other Google data.</li>
+<li><b>What we use it for:</b> to create your TokenOtter account, sign you in, show which account is signed in, and link your plan, upload keys and usage records to you. Nothing else.</li>
+<li><b>Where it is stored:</b> in our account database at Supabase (our authentication and database provider), together with the time you signed up and last signed in.</li>
+<li><b>Who we share it with:</b> nobody, except Supabase, which stores it for us. We don't sell it, rent it, use it for advertising, or use it to train or improve AI or machine-learning models.</li>
+<li><b>How long we keep it:</b> until you delete your account. Email us at the address below and we delete your account, your Google profile data and your dashboard records within 30 days.</li>
+<li><b>Removing access:</b> you can remove TokenOtter's access at any time on your Google Account's <a href="https://myaccount.google.com/connections">Third-party apps &amp; services</a> page.</li>
+</ul>
+<p>TokenOtter's use of information received from Google APIs follows the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
 <h2>The usage dashboard (optional)</h2>
 <p>If you create an account and switch on dashboard upload with your own API key, the software sends usage records to us: project name, model, token counts, cost, estimated savings and time. It never sends prompts, code or provider keys. Records and your account email are stored with our database host, Supabase, and are visible only to your account. Delete a key in the dashboard to stop uploads. Email us to delete your account and records.</p>
 
@@ -50,10 +64,11 @@
 <h2>Other companies involved</h2>
 <ul>
 <li><b>Razorpay</b>: payments and subscriptions.</li>
-<li><b>Vercel</b>: hosts the website and the payment functions.</li>
-<li><b>Cloudflare</b>: domain name (DNS).</li>
+<li><b>Supabase</b>: accounts, sign-in and dashboard records.</li>
+<li><b>Google</b>: Sign in with Google, if you choose it.</li>
+<li><b>Cloudflare</b>: hosts the website and the payment functions, and runs the domain name (DNS).</li>
 <li><b>GitHub</b>: hosts the downloads.</li>
-<li><b>unpkg</b> and <b>Google Fonts</b>: the page loads a chart library and fonts from them, so they see your IP address when you visit.</li>
+<li><b>unpkg</b>, <b>jsDelivr</b> and <b>Google Fonts</b>: pages load a chart library, the Supabase sign-in library and fonts from them, so they see your IP address when you visit.</li>
 </ul>
 
 <h2>Your choices</h2>
