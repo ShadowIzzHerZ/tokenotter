@@ -135,7 +135,15 @@
         else say('Check your email to confirm the account, then sign in.');
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: pw });
-        if (error) say('Could not sign in: ' + error.message); else location.href = next;
+        if (!error) { location.href = next; return; }
+        if (error.code !== 'invalid_credentials') return say('Could not sign in: ' + error.message);
+        // Supabase gives the same error for an unknown email and a wrong password, so try to register: if the email
+        // already exists the signUp comes back with no identities and we know the password was wrong.
+        const r = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + '/' + next, data: { plan: 'free' } } });
+        if (r.error) say('Could not sign in: ' + r.error.message);
+        else if (r.data.session) location.href = next;
+        else if (r.data.user && r.data.user.identities && !r.data.user.identities.length) say('Wrong password for that email.');
+        else say('No account for that email, so we created one. Check your email to confirm it, then sign in.');
       }
     } finally { $('go').disabled = false; }
   });
