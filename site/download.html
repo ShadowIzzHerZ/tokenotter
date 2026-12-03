@@ -29,10 +29,10 @@
   <h1>Download TokenOtter <span class="badge" id="badge" hidden></span></h1>
   <p class="lede" id="who">Checking your account…</p>
   <div class="dls" id="dls" hidden>
-    <a class="dl" href="download/TokenOtter-v0.3.0-macOS-Apple-Silicon.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
-    <a class="dl" href="download/TokenOtter-v0.3.0-macOS-Intel.zip"><b>macOS</b><span>Intel · .zip</span></a>
-    <a class="dl" href="download/TokenOtter-v0.3.0-Windows-x64.zip"><b>Windows</b><span>x64 · .zip</span></a>
-    <a class="dl" href="download/TokenOtter-v0.3.0-Linux-x64.zip"><b>Linux</b><span>x64 · .zip</span></a>
+    <a class="dl" href="#" data-file="TokenOtter-v0.3.0-macOS-Apple-Silicon.zip"><b>macOS</b><span>Apple Silicon · .zip</span></a>
+    <a class="dl" href="#" data-file="TokenOtter-v0.3.0-macOS-Intel.zip"><b>macOS</b><span>Intel · .zip</span></a>
+    <a class="dl" href="#" data-file="TokenOtter-v0.3.0-Windows-x64.zip"><b>Windows</b><span>x64 · .zip</span></a>
+    <a class="dl" href="#" data-file="TokenOtter-v0.3.0-Linux-x64.zip"><b>Linux</b><span>x64 · .zip</span></a>
   </div>
   <p class="fine" id="how" hidden>Unzip and double-click the installer. It sets up TokenOtter, links the MCP server to Claude Code and the Claude desktop app, and asks for a Max key if you have one.</p>
   <div class="box" id="up" hidden>
@@ -60,6 +60,14 @@
   $('who').textContent = 'Signed in as ' + session.user.email + '. You are on the ' + (isMax ? 'Max' : 'Free') + ' plan.';
   const b = $('badge'); b.hidden = false; b.textContent = isMax ? 'Max' : 'Free'; b.className = 'badge' + (isMax ? ' max' : '');
   $('dls').hidden = false; $('how').hidden = false;
+  document.querySelectorAll('.dl').forEach((a) => { a.onclick = async (e) => {
+    e.preventDefault();
+    const { data: { session: s } } = await sb.auth.getSession();
+    if (!s) { location.replace('plans.html'); return; }
+    const r = await fetch('download/' + a.dataset.file, { headers: { Authorization: 'Bearer ' + s.access_token } });
+    if (!r.ok) { $('who').textContent = r.status === 401 ? 'Please sign in again.' : 'Download failed. Try again.'; return; }
+    const l = document.createElement('a'); l.href = URL.createObjectURL(await r.blob()); l.download = a.dataset.file; l.click(); URL.revokeObjectURL(l.href);
+  }; });
   $('out').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); try { localStorage.removeItem('tokenotter-license'); } catch {} location.href = '/'; };
   const showKey = (k) => { $('key').textContent = k; $('lic').hidden = false; $('up').hidden = true; try { localStorage.setItem('tokenotter-license', k); } catch {} };
   $('cp').onclick = async () => { try { await navigator.clipboard.writeText($('key').textContent); $('cp').textContent = 'Copied'; } catch { $('cp').textContent = 'Select it'; } };

@@ -4,13 +4,7 @@ Spend firewall for AI coding agents. Website: https://tokenotter.com/
 
 Install: download the .zip for your system from [Releases](https://www.tokenotter.com/#download), unzip it and double-click the installer. It links the MCP server to Claude Code and the Claude desktop app and asks for a Max key.
 
-Or from a terminal (macOS / Linux):
-
-```bash
-curl -fsSL https://www.tokenotter.com/install.sh | sh
-```
-
-Windows and all binaries: [Releases](https://www.tokenotter.com/#download). Each release has `checksums.txt` (SHA-256).
+Downloads need a free account: sign in at [tokenotter.com](https://www.tokenotter.com/plans.html).
 
 Link the MCP server to Claude Code:
 
