@@ -14,7 +14,18 @@
 <style>main.pg { padding: 120px 0 80px; } .pg h1 { font-size: var(--step-head); padding: 0 var(--m); margin-bottom: 12px; } .pg .lede { padding: 0 var(--m); margin-bottom: 32px; max-width: 60ch; } .pg .plans { margin-top: 0; } .pg .fine { padding: 0 var(--m); margin-top: 24px; }
 .dls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 0 var(--m); } .dls .dl { margin: 0; } @media (max-width: 860px) { .dls { grid-template-columns: 1fr 1fr; } }
 .badge { display: inline-block; padding: 4px 10px; background: var(--ink); color: #fff; font-weight: 600; font-size: 14px; } .badge.max { background: var(--accent); }
-.pg .box { margin: 28px var(--m) 0; padding: 24px; background: var(--surface); max-width: 760px; } .pg .box code.lic { display: block; word-break: break-all; margin: 10px 0; font-size: 14px; }</style>
+.pg .box { margin: 28px var(--m) 0; padding: 24px; background: var(--surface); max-width: 760px; } .pg .box code.lic { display: block; word-break: break-all; margin: 10px 0; font-size: 14px; }
+.pg h1 { font-size: clamp(44px, 7vw, 96px); line-height: .95; display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+.pg .lede { font-size: var(--step-lead); }
+.dls { gap: 10px; } .dls .dl { position: relative; min-height: 148px; padding: 20px; align-content: end; background: var(--ink); overflow: hidden; }
+.dls .dl::before { content: ""; position: absolute; left: 0; top: 0; width: 36px; height: 36px; background: var(--accent); clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 45%, 45% 45%, 45% 0); }
+.dls .dl::after { content: "\2193"; position: absolute; right: 18px; top: 14px; font: 700 28px/1 var(--display); transition: transform .2s var(--ease); }
+.dls .dl:hover::after { transform: translateY(5px); } .dls .dl b { font-size: 28px; }
+.pg .fine { max-width: 70ch; }
+.pg .box { background: var(--ink); color: #fff; padding: 28px; max-width: 640px; border-left: 6px solid var(--accent); } .pg .box b { font: 700 26px/1.1 var(--display); display: block; margin-bottom: 8px; } .pg .box p { color: #d6d6d6; margin: 0 0 16px; }
+.pg .box .btn { background: var(--accent); color: #fff; } .pg .box .btn:hover { background: #fff; color: var(--ink); } .pg .box a { color: #fff; } .pg .box code.lic { background: #1f1f1f; padding: 12px; }
+@media (max-width: 860px) { .dls .dl { min-height: 120px; } }
+</style>
 </head>
 <body>
 <header class="nav">
@@ -60,6 +71,7 @@
   $('who').textContent = 'Signed in as ' + session.user.email + '. You are on the ' + (isMax ? 'Max' : 'Free') + ' plan.';
   const b = $('badge'); b.hidden = false; b.textContent = isMax ? 'Max' : 'Free'; b.className = 'badge' + (isMax ? ' max' : '');
   $('dls').hidden = false; $('how').hidden = false;
+  $('navin').textContent = 'Dashboard'; $('navin').href = 'dashboard.html';
   document.querySelectorAll('.dl').forEach((a) => { a.onclick = async (e) => {
     e.preventDefault();
     const { data: { session: s } } = await sb.auth.getSession();
