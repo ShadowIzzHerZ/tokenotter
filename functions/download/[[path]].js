@@ -1,7 +1,8 @@
 // GET /download/<file> with "Authorization: Bearer <Supabase access token>": streams <file> from the private Supabase Storage
 // bucket "downloads" to signed-in users only. Files are never in site/, so there is no public URL for them.
-export async function onRequestGet({ request, env, params }) {
+export async function onRequestGet({ request, env, params, next }) {
   const name = [].concat(params.path || []).join('/');
+  if (!name) return next(); // /download itself is the download page (download.html), not a file
   if (!/^[\w.-]+$/.test(name)) return new Response('Not found', { status: 404 });
   const token = (request.headers.get('Authorization') || '').replace(/^Bearer /, '');
   if (!token || !env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return new Response('Sign in to download', { status: 401 });
