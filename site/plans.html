@@ -55,7 +55,7 @@
   <p class="fine">Already have an account? <a href="login.html">Sign in</a>.</p>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>
-<script src="config.js"></script>
+<script src="config.js?v=2"></script>
 <script>
 (() => { const c = window.TOKENOTTER || {}; if (!c.supabaseUrl || !window.supabase) return;
   window.supabase.createClient(c.supabaseUrl, c.supabaseKey).auth.getSession().then(({ data }) => { if (data.session) { const n = document.getElementById('navin'); n.textContent = 'Account'; n.href = 'download.html'; document.querySelectorAll('.plan .btn').forEach((b) => { b.href = 'download.html' + (b.href.includes('plan=max') ? '?plan=max' : ''); }); } }); })();
