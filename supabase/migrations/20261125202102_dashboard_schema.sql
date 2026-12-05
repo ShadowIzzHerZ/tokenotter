@@ -1,4 +1,4 @@
--- TokenOtter dashboard schema. Apply once to the Supabase project.
+-- TokenOtter dashboard schema (baseline). Already applied to the live project; see supabase/README.md.
 -- Accounts are Supabase Auth users. Events are written only by /api/ingest (service key);
 -- users can read their own rows and manage their own API keys.
 
